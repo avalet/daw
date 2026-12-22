@@ -120,6 +120,7 @@
         <button data-view="pianoroll" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Piano Roll</button>
         <button data-view="mixer" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Mixer</button>
       </div>
+      <button id="btn-sound-mode" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-[var(--success)] font-semibold text-xs cursor-pointer hover:border-[var(--success)]" title="Switch between Real Recorded Acoustic Samples (Cello, Strings, Brass, Winds) and Built-in Web Audio Synth">🎻 Real Samples</button>
       <button id="btn-library" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-[var(--primary)] font-semibold text-xs cursor-pointer hover:border-[var(--primary)]">Library (<span id="lib-count">2</span>)</button>
       <button id="btn-json" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Score</button>
       <button id="btn-midi" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">MIDI</button>
@@ -200,7 +201,7 @@
     <div id="status-text" class="truncate">Ready · Ask Antigravity to compose, re-orchestrate, or modify any section.</div>
     <div class="flex items-center gap-3 font-mono">
       <span id="note-count">0 notes</span>
-      <span class="hidden sm:inline">Web Audio Synth + Concert Hall IR</span>
+      <span id="engine-mode-label" class="hidden sm:inline">Real Acoustic Samples + Concert Hall IR</span>
     </div>
   </footer>
 
@@ -451,6 +452,37 @@ const FAMILY_COLORS = {
 /* ============================================================================
    ORCHESTRAL WEB AUDIO SYNTHESIZER ENGINE
    ============================================================================ */
+const SOUNDFONT_BASE = "https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/MusyngKite/";
+const SOUNDFONT_MAP = {
+  cello: "cello",
+  violin: "violin",
+  viola: "viola",
+  contrabass: "contrabass",
+  flute: "flute",
+  oboe: "oboe",
+  clarinet: "clarinet",
+  bass_clarinet: "clarinet",
+  bassoon: "bassoon",
+  contrabassoon: "bassoon",
+  horn: "french_horn",
+  trumpet: "trumpet",
+  trombone: "trombone",
+  bass_trombone: "trombone",
+  tuba: "tuba",
+  cimbasso: "tuba",
+  organ_pedal: "church_organ",
+  harp: "orchestral_harp",
+  celesta: "celesta",
+  timpani: "timpani",
+  piano: "acoustic_grand_piano"
+};
+const SF_NOTE_NAMES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+function midiToSfNote(midi) {
+  const clamped = Math.max(21, Math.min(108, Math.round(midi)));
+  const octave = Math.floor(clamped / 12) - 1;
+  return SF_NOTE_NAMES[clamped % 12] + octave;
+}
+
 class OrchestralEngine {
   constructor() {
     this.ctx = null;
@@ -461,6 +493,74 @@ class OrchestralEngine {
     this.masterAnalyser = null;
     this.trackNodes = new Map();
     this.activeVoices = new Set();
+    this.useRealSamples = true;
+    this.sampleBuffers = new Map(); // key: `${sfName}:${midi}` -> AudioBuffer
+    this.samplePromises = new Map();
+  }
+
+  _anchorMidi(midi) {
+    // Snap to nearest 3-semitone anchor (C, Eb, Gb, A) within A0..C8 for fast loading & natural pitch
+    return Math.max(24, Math.min(108, Math.round(midi / 3) * 3));
+  }
+
+  async _loadSample(sfName, anchorMidi) {
+    const key = `${sfName}:${anchorMidi}`;
+    if (this.sampleBuffers.has(key)) return this.sampleBuffers.get(key);
+    if (this.samplePromises.has(key)) return this.samplePromises.get(key);
+    const noteName = midiToSfNote(anchorMidi);
+    const url = `${SOUNDFONT_BASE}${sfName}-mp3/${noteName}.mp3`;
+    const p = fetch(url)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(arr => this.ctx.decodeAudioData(arr))
+      .then(buf => { this.sampleBuffers.set(key, buf); return buf; })
+      .catch(() => null);
+    this.samplePromises.set(key, p);
+    return p;
+  }
+
+  async preloadScoreSamples(score, onProgress) {
+    if (!this.useRealSamples) return;
+    this.ensureContext();
+    const needed = new Map(); // key -> { sfName, anchor }
+    for (const tr of score.tracks || []) {
+      const sfName = SOUNDFONT_MAP[tr.instrument];
+      if (!sfName) continue;
+      for (const n of tr.notes || []) {
+        const midi = noteToMidi(n[0]);
+        const anchor = this._anchorMidi(midi);
+        const key = `${sfName}:${anchor}`;
+        if (!this.sampleBuffers.has(key)) {
+          needed.set(key, { sfName, anchor });
+        }
+      }
+    }
+    if (needed.size === 0) return;
+    let done = 0;
+    const total = needed.size;
+    if (onProgress) onProgress(`Loading real acoustic samples (0/${total})…`);
+    const tasks = Array.from(needed.values()).map(({ sfName, anchor }) =>
+      this._loadSample(sfName, anchor).then(() => {
+        done++;
+        if (onProgress) onProgress(`Loading real acoustic samples (${done}/${total})…`);
+      })
+    );
+    await Promise.all(tasks);
+  }
+
+  _getNearestSample(sfName, midi) {
+    const anchor = this._anchorMidi(midi);
+    const exact = this.sampleBuffers.get(`${sfName}:${anchor}`);
+    if (exact) return { buffer: exact, rootMidi: anchor };
+    // Fallback: find closest loaded buffer for this instrument
+    let best = null;
+    let bestDist = Infinity;
+    for (const [k, buf] of this.sampleBuffers.entries()) {
+      if (!k.startsWith(sfName + ":")) continue;
+      const m = Number(k.split(":")[1]);
+      const d = Math.abs(m - midi);
+      if (d < bestDist) { bestDist = d; best = { buffer: buf, rootMidi: m }; }
+    }
+    return best;
   }
 
   ensureContext() {
@@ -623,6 +723,49 @@ class OrchestralEngine {
     envGain.connect(destNode);
 
     const stopHandles = [];
+
+    // Real recorded acoustic SoundFont sample playback (MusyngKite)
+    const sfName = this.useRealSamples ? SOUNDFONT_MAP[inst] : null;
+    if (sfName) {
+      const sample = this._getNearestSample(sfName, midi);
+      if (sample && sample.buffer) {
+        const src = ctx.createBufferSource();
+        src.buffer = sample.buffer;
+        src.playbackRate.setValueAtTime(Math.pow(2, (midi - sample.rootMidi) / 12), startTime);
+
+        const isPlucked = inst === "harp" || inst === "celesta" || inst === "timpani" || inst === "piano" || art === "pizzicato";
+        const isShort = art === "staccato" || art === "pizzicato";
+        const effDur = isShort ? Math.min(durationSec, 0.24) : durationSec;
+        const atk = art === "marcato" ? 0.015 : (isPlucked ? 0.005 : 0.045);
+        const rel = isPlucked ? Math.max(0.35, Math.min(1.4, sample.buffer.duration - effDur)) : (isShort ? 0.14 : 0.38);
+        const peak = vel * (art === "marcato" ? 0.95 : 0.82);
+
+        envGain.gain.setValueAtTime(0.0001, startTime);
+        envGain.gain.linearRampToValueAtTime(peak, startTime + atk);
+        envGain.gain.setValueAtTime(peak * (isPlucked ? 0.72 : 0.92), startTime + Math.max(atk + 0.02, effDur));
+        envGain.gain.exponentialRampToValueAtTime(0.0001, startTime + effDur + rel);
+
+        src.connect(envGain);
+        src.start(startTime);
+        src.stop(startTime + effDur + rel + 0.05);
+        stopHandles.push(src);
+
+        if (!trackOffline) {
+          const cleanup = () => {
+            stopHandles.forEach(h => { try { h.stop(); } catch {} });
+            try { envGain.disconnect(); } catch {}
+            this.activeVoices.delete(cleanup);
+          };
+          this.activeVoices.add(cleanup);
+          const ms = Math.max(100, (startTime + effDur + rel + 0.2 - ctx.currentTime) * 1000);
+          setTimeout(() => this.activeVoices.delete(cleanup), ms);
+        }
+        return;
+      } else if (!trackOffline) {
+        // Trigger lazy background fetch for future notes (e.g. clicking piano roll)
+        this._loadSample(sfName, this._anchorMidi(midi));
+      }
+    }
 
     if (inst === "synth_arp") {
       // Classic TRON / Moog modular arpeggiator: dual detuned saw/square + snappy resonant lowpass envelope
@@ -1179,6 +1322,11 @@ class OrchestralEngine {
   }
 
   async renderWav(score) {
+    if (this.useRealSamples) {
+      await this.preloadScoreSamples(score, (msg) => {
+        if (typeof setStatus === "function") setStatus(msg);
+      });
+    }
     const totalBeats = score.bars * score.timeSignature[0];
     const secPerBeat = 60 / score.bpm;
     const totalSec = totalBeats * secPerBeat + 3.0;
@@ -1329,11 +1477,16 @@ function setStatus(msg) {
   document.getElementById("status-text").textContent = msg;
 }
 
-function startPlayback() {
+async function startPlayback() {
   engine.ensureContext();
   engine.updateMix(state.score);
   if (state.isPlaying) return;
   if (state.currentBeat >= totalBeats()) state.currentBeat = 0;
+
+  if (engine.useRealSamples) {
+    await engine.preloadScoreSamples(state.score, (msg) => setStatus(msg));
+  }
+  if (state.isPlaying) return;
 
   state.isPlaying = true;
   state.playStartAudioTime = engine.ctx.currentTime + 0.04;
@@ -1342,7 +1495,7 @@ function startPlayback() {
 
   document.getElementById("play-icon").textContent = "❚❚";
   document.getElementById("play-label").textContent = "Pause";
-  setStatus("Playing — " + state.score.title);
+  setStatus((engine.useRealSamples ? "Playing (Real Samples) — " : "Playing (Synth) — ") + state.score.title);
 
   state.schedulerTimer = setInterval(scheduleWindow, 25);
 }
@@ -1859,6 +2012,22 @@ window.DAW = {
    EVENT WIRING
    ============================================================================ */
 document.getElementById("btn-play").addEventListener("click", () => state.isPlaying ? pausePlayback() : startPlayback());
+document.getElementById("btn-sound-mode").addEventListener("click", () => {
+  engine.useRealSamples = !engine.useRealSamples;
+  const btn = document.getElementById("btn-sound-mode");
+  const lbl = document.getElementById("engine-mode-label");
+  if (engine.useRealSamples) {
+    btn.textContent = "🎻 Real Samples";
+    btn.className = "ios-btn ios-pill px-3 py-1.5 rounded-full text-[var(--success)] font-semibold text-xs cursor-pointer hover:border-[var(--success)]";
+    if (lbl) lbl.textContent = "Real Acoustic Samples + Concert Hall IR";
+    setStatus("Switched to Real Acoustic Samples (MusyngKite SoundFont)");
+  } else {
+    btn.textContent = "🎛 Built-in Synth";
+    btn.className = "ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]";
+    if (lbl) lbl.textContent = "Web Audio Synth + Concert Hall IR";
+    setStatus("Switched to Built-in Web Audio Synth");
+  }
+});
 document.getElementById("btn-stop").addEventListener("click", stopPlayback);
 
 const btnLoop = document.getElementById("btn-loop");
