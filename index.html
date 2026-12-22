@@ -82,6 +82,7 @@
         <button data-view="pianoroll" class="view-tab px-2.5 py-1 rounded-md font-medium cursor-pointer transition">Piano Roll</button>
         <button data-view="mixer" class="view-tab px-2.5 py-1 rounded-md font-medium cursor-pointer transition">Mixer</button>
       </div>
+      <button id="btn-library" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)]/15 border border-[var(--primary)]/40 text-[var(--foreground)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition">Library (<span id="lib-count">2</span>)</button>
       <button id="btn-json" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition">Score JSON</button>
       <button id="btn-midi" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition">Export MIDI</button>
       <button id="btn-wav" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition">Render WAV</button>
@@ -187,6 +188,25 @@
             <button id="btn-apply-json" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">Apply Score</button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Library Modal -->
+  <div id="library-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-semibold">Composition Library</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Every piece Antigravity composes for you is saved here — plus your own saved edits.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-save-to-lib" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">+ Save Current</button>
+          <button id="btn-close-library" class="px-2 py-1 rounded-md hover:bg-[var(--background)] text-xs cursor-pointer">✕</button>
+        </div>
+      </div>
+      <div id="library-list" class="p-4 flex-1 overflow-y-auto daw-scroll space-y-2.5">
+        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
@@ -1996,11 +2016,145 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("themechange", drawAllCanvases);
 window.addEventListener("resize", drawAllCanvases);
 
+// ============================================================================
+// COMPOSITION LIBRARY (Agent-Saved Pieces + User Local Saves)
+// ============================================================================
+/* === AGENT_LIBRARY_START === */
+const AGENT_LIBRARY = [
+  {
+    id: "tron_neon_overture",
+    tag: "Hybrid Synth-Orchestra · TRON Style",
+    description: "32-bar C minor Daft Punk TRON: Legacy-inspired soundtrack with 16th-note modular arpeggiator, Moog sub-bass, 808/909 pulse, acoustic strings, low brass, and 32' pipe organ.",
+    score: INITIAL_SCORE
+  },
+  {
+    id: "overture_d_minor_spire",
+    tag: "Full Symphonic Orchestra · Deep Bass",
+    description: "16-bar D minor symphonic overture with 22 orchestral tracks including acoustic cellos, contrabass, tuba, cimbasso, bass trombone, contrabassoon, bass clarinet, celesta, harp, timpani, and Gran Cassa.",
+    score: {
+      title: "Overture in D Minor — Dawn over the Spire",
+      composer: "Antigravity Orchestral Engine",
+      bpm: 92,
+      timeSignature: [4, 4],
+      bars: 16,
+      reverbWet: 0.42,
+      masterVolume: 0.85,
+      markers: [
+        { bar: 1, label: "I. Mist & Pedal" },
+        { bar: 5, label: "II. Woodwind Theme" },
+        { bar: 9, label: "III. Brass Ascent" },
+        { bar: 13, label: "IV. Full Tutti & Cadence" }
+      ],
+      tracks: [
+        { id: "violins1", name: "Violins I", family: "strings", instrument: "violin", articulation: "arco", volume: 0.78, pan: -0.45, reverb: 0.50, mute: false, solo: false, notes: [["A5",0,4,0.45],["A5",4,2,0.5],["Bb5",6,2,0.55],["A5",8,3,0.6],["G5",11,1,0.55],["F5",12,2,0.6],["E5",14,2,0.55],["D5",16,1.5,0.65],["F5",17.5,0.5,0.6],["A5",18,2,0.72],["G5",20,1.5,0.7],["F5",21.5,0.5,0.65],["E5",22,2,0.68],["F5",24,1.5,0.72],["G5",25.5,0.5,0.7],["A5",26,1,0.75],["Bb5",27,1,0.78],["A5",28,3,0.8],["G5",31,1,0.72],["A5",32,2,0.82],["D6",34,2,0.88],["C6",36,1.5,0.85],["Bb5",37.5,0.5,0.8],["A5",38,2,0.84],["Bb5",40,2,0.86],["C6",42,2,0.9],["D6",44,2,0.94],["E6",46,2,0.95],["F6",48,3,0.98],["E6",51,1,0.92],["D6",52,2,0.95],["C#6",54,2,0.92],["D6",56,4,0.96],["D6",60,4,0.75]] },
+        { id: "violins2", name: "Violins II", family: "strings", instrument: "violin", articulation: "arco", volume: 0.68, pan: -0.25, reverb: 0.50, mute: false, solo: false, notes: [["F5",0,4,0.4],["F5",4,2,0.45],["G5",6,2,0.5],["F5",8,4,0.52],["D5",12,2,0.5],["C#5",14,2,0.5],["D5",16,4,0.55],["C5",20,4,0.55],["D5",24,2,0.6],["F5",26,2,0.65],["E5",28,4,0.68],["F5",32,2,0.75],["A5",34,2,0.8],["G5",36,2,0.78],["F5",38,2,0.76],["G5",40,2,0.8],["A5",42,2,0.84],["Bb5",44,2,0.88],["C#6",46,2,0.9],["D6",48,4,0.92],["Bb5",52,2,0.88],["A5",54,2,0.88],["A5",56,4,0.9],["F#5",60,4,0.7]] },
+        { id: "violas", name: "Violas", family: "strings", instrument: "viola", articulation: "arco", volume: 0.68, pan: 0.15, reverb: 0.48, mute: false, solo: false, notes: [["D4",0,4,0.42],["D4",4,4,0.46],["D4",8,4,0.5],["A4",12,4,0.52],["A4",16,2,0.55],["F4",18,2,0.55],["G4",20,2,0.55],["E4",22,2,0.55],["F4",24,2,0.6],["D4",26,2,0.6],["C#4",28,4,0.64],["D4",32,2,0.72],["F4",34,2,0.75],["E4",36,2,0.74],["D4",38,2,0.74],["D4",40,2,0.78],["E4",42,2,0.82],["F4",44,2,0.86],["G4",46,2,0.88],["A4",48,4,0.9],["G4",52,2,0.86],["E4",54,2,0.86],["F#4",56,4,0.88],["D4",60,4,0.68]] },
+        { id: "cellos", name: "Cellos (Acoustic)", family: "strings", instrument: "cello", articulation: "arco", volume: 0.84, pan: 0.38, reverb: 0.45, mute: false, solo: false, notes: [["D3",0,4,0.55],["Bb2",4,4,0.58],["F3",8,4,0.6],["A2",12,4,0.62],["D3",16,2,0.65],["A3",18,2,0.68],["G3",20,2,0.68],["C3",22,2,0.65],["Bb2",24,2,0.7],["G3",26,2,0.72],["A3",28,4,0.75],["D3",32,1,0.8],["D3",33,1,0.75],["F3",34,2,0.82],["C3",36,1,0.8],["C3",37,1,0.75],["F3",38,2,0.82],["Bb2",40,2,0.85],["C3",42,2,0.88],["D3",44,2,0.9],["A2",46,2,0.92],["Bb2",48,4,0.95],["G2",52,2,0.92],["A2",54,2,0.94],["D3",56,4,0.95],["D3",60,4,0.75]] },
+        { id: "contrabass", name: "Contrabass", family: "strings", instrument: "contrabass", articulation: "arco", volume: 0.80, pan: 0.52, reverb: 0.35, mute: false, solo: false, notes: [["D2",0,4,0.6],["Bb1",4,4,0.6],["F2",8,4,0.62],["A1",12,4,0.65],["D2",16,4,0.68],["C2",20,4,0.68],["Bb1",24,4,0.72],["A1",28,4,0.75],["D2",32,4,0.82],["C2",36,4,0.82],["Bb1",40,2,0.85],["C2",42,2,0.88],["D2",44,2,0.9],["A1",46,2,0.92],["Bb1",48,4,0.96],["G1",52,2,0.92],["A1",54,2,0.95],["D2",56,4,0.96],["D2",60,4,0.75]] },
+        { id: "flute", name: "Flute", family: "woodwinds", instrument: "flute", articulation: "arco", volume: 0.62, pan: -0.18, reverb: 0.55, mute: false, solo: false, notes: [["A5",16,1,0.6],["D6",17,1,0.65],["F6",18,2,0.72],["E6",20,1.5,0.68],["D6",21.5,0.5,0.62],["C6",22,2,0.65],["D6",24,1,0.7],["E6",25,1,0.72],["F6",26,2,0.75],["E6",28,4,0.72],["D6",48,2,0.85],["F6",50,2,0.9],["G6",52,2,0.92],["E6",54,2,0.88],["F#6",56,4,0.9],["F#6",60,4,0.65]] },
+        { id: "oboe", name: "Oboe", family: "woodwinds", instrument: "oboe", articulation: "arco", volume: 0.58, pan: 0.12, reverb: 0.50, mute: false, solo: false, notes: [["F4",4,1.5,0.55],["G4",5.5,0.5,0.52],["A4",6,2,0.62],["G4",8,1.5,0.58],["F4",9.5,0.5,0.55],["E4",10,2,0.58],["D4",12,2,0.55],["E4",14,2,0.58],["F5",32,2,0.72],["A5",34,2,0.75],["G5",36,4,0.74],["A5",48,4,0.85],["Bb5",52,2,0.82],["A5",54,2,0.82],["A5",56,4,0.85]] },
+        { id: "bass_clarinet", name: "Bass Clarinet", family: "woodwinds", instrument: "bass_clarinet", articulation: "arco", volume: 0.72, pan: 0.08, reverb: 0.42, mute: false, solo: false, notes: [["D2",0,4,0.58],["Bb1",4,4,0.6],["F2",8,4,0.62],["A1",12,4,0.65],["D2",16,4,0.65],["C2",20,4,0.66],["Bb1",24,4,0.7],["A1",28,4,0.72],["D2",32,4,0.78],["C2",36,4,0.78],["Bb1",40,2,0.82],["C2",42,2,0.84],["D2",44,2,0.86],["A1",46,2,0.88],["Bb1",48,4,0.9],["G1",52,2,0.88],["A1",54,2,0.9],["D2",56,4,0.92]] },
+        { id: "contrabassoon", name: "Contrabassoon", family: "woodwinds", instrument: "contrabassoon", articulation: "arco", volume: 0.78, pan: 0.30, reverb: 0.38, mute: false, solo: false, notes: [["D1",0,4,0.62],["Bb1",4,4,0.62],["F1",8,4,0.65],["A1",12,4,0.68],["D1",16,4,0.7],["C1",20,4,0.7],["Bb1",24,4,0.74],["A1",28,4,0.76],["D1",32,4,0.84],["C1",36,4,0.84],["Bb1",40,2,0.86],["C2",42,2,0.88],["D2",44,2,0.9],["A1",46,2,0.92],["Bb1",48,4,0.94],["G1",52,2,0.92],["A1",54,2,0.94],["D1",56,4,0.96]] },
+        { id: "horns", name: "French Horns", family: "brass", instrument: "horn", articulation: "marcato", volume: 0.78, pan: -0.30, reverb: 0.55, mute: false, solo: false, notes: [["D3",0,4,0.52],["A3",0,4,0.5],["F3",8,4,0.58],["A3",12,4,0.62],["D4",32,1.5,0.82],["F4",33.5,0.5,0.78],["A4",34,2,0.88],["G4",36,1.5,0.84],["F4",37.5,0.5,0.8],["E4",38,2,0.82],["F4",40,2,0.86],["G4",42,2,0.9],["A4",44,2,0.92],["A4",46,2,0.95],["D4",48,4,0.94],["F4",48,4,0.92],["G4",52,2,0.9],["E4",54,2,0.92],["D4",56,4,0.95],["A4",56,4,0.92],["D4",60,4,0.7]] },
+        { id: "trumpets", name: "Trumpets", family: "brass", instrument: "trumpet", articulation: "marcato", volume: 0.72, pan: 0.25, reverb: 0.52, mute: false, solo: false, notes: [["A4",34,2,0.76],["G4",38,2,0.76],["Bb4",40,2,0.82],["C5",42,2,0.86],["D5",44,1.5,0.9],["D5",45.5,0.5,0.86],["E5",46,2,0.92],["F5",48,3,0.96],["E5",51,1,0.9],["D5",52,2,0.92],["C#5",54,2,0.92],["D5",56,4,0.96],["D5",60,3,0.72]] },
+        { id: "trombones", name: "Trombones", family: "brass", instrument: "trombone", articulation: "marcato", volume: 0.76, pan: 0.42, reverb: 0.48, mute: false, solo: false, notes: [["D3",32,4,0.78],["C3",36,4,0.78],["Bb2",40,2,0.84],["C3",42,2,0.86],["D3",44,2,0.9],["A2",46,2,0.92],["Bb2",48,4,0.95],["F3",48,4,0.9],["G2",52,2,0.92],["A2",54,2,0.94],["D3",56,4,0.96],["A3",56,4,0.92],["D3",60,4,0.72]] },
+        { id: "tuba", name: "Tuba", family: "brass", instrument: "tuba", articulation: "arco", volume: 0.86, pan: 0.50, reverb: 0.38, mute: false, solo: false, notes: [["D1",0,4,0.55],["Bb1",4,4,0.55],["F1",8,4,0.6],["A1",12,4,0.62],["D1",32,4,0.85],["C1",36,4,0.85],["Bb1",40,2,0.88],["C2",42,2,0.9],["D2",44,2,0.92],["A1",46,2,0.94],["Bb1",48,4,0.98],["G1",52,2,0.95],["A1",54,2,0.98],["D1",56,4,1.0],["D1",60,4,0.78]] },
+        { id: "cimbasso", name: "Cimbasso (Sub Brass)", family: "brass", instrument: "cimbasso", articulation: "marcato", volume: 0.84, pan: -0.42, reverb: 0.35, mute: false, solo: false, notes: [["D1",32,2,0.85],["D1",34,2,0.88],["C1",36,2,0.85],["C1",38,2,0.88],["Bb1",40,2,0.9],["C2",42,2,0.92],["D2",44,2,0.94],["A1",46,2,0.96],["Bb1",48,4,0.98],["G1",52,2,0.96],["A1",54,2,0.98],["D1",56,4,1.0]] },
+        { id: "organ_pedal", name: "Pipe Organ Pedal (32')", family: "brass", instrument: "organ_pedal", articulation: "arco", volume: 0.82, pan: 0.0, reverb: 0.55, mute: false, solo: false, notes: [["D1",0,8,0.50],["F1",8,4,0.52],["A1",12,4,0.55],["Bb1",48,4,0.92],["G1",52,2,0.90],["A1",54,2,0.94],["D1",56,8,0.98]] },
+        { id: "harp", name: "Concert Harp", family: "percussion", instrument: "harp", articulation: "pizzicato", volume: 0.65, pan: -0.52, reverb: 0.60, mute: false, solo: false, notes: [["D4",16,1.5,0.6],["F4",16.5,1.5,0.58],["A4",17,1.5,0.62],["D5",17.5,2,0.65],["A4",18,1.5,0.58],["F4",18.5,1.5,0.55],["D4",19,1.5,0.55],["A3",19.5,1.5,0.52],["C4",20,1.5,0.6],["E4",20.5,1.5,0.58],["G4",21,1.5,0.62],["C5",21.5,2,0.65],["Bb3",24,1.5,0.62],["D4",24.5,1.5,0.6],["F4",25,1.5,0.65],["Bb4",25.5,2,0.68],["A3",28,1.5,0.65],["C#4",28.5,1.5,0.62],["E4",29,1.5,0.68],["A4",29.5,2.5,0.72],["D4",56,2,0.75],["F#4",56.5,2,0.75],["A4",57,2,0.78],["D5",57.5,2.5,0.8],["F#5",58,2.5,0.82],["A5",58.5,3,0.85],["D6",59,4,0.88]] },
+        { id: "timpani", name: "Timpani", family: "percussion", instrument: "timpani", articulation: "staccato", volume: 0.85, pan: 0.0, reverb: 0.45, mute: false, solo: false, notes: [["D2",0,2,0.55],["A2",14,1,0.55],["A2",15,1,0.65],["D2",16,2,0.7],["D2",32,1,0.78],["D2",34,1,0.72],["D2",35,1,0.76],["C2",36,1,0.78],["C2",38,1,0.75],["Bb1",40,1,0.82],["C2",42,1,0.85],["D2",44,0.5,0.82],["D2",44.5,0.5,0.84],["D2",45,0.5,0.86],["D2",45.5,0.5,0.88],["A2",46,0.5,0.88],["A2",46.5,0.5,0.9],["A2",47,0.5,0.94],["A2",47.5,0.5,0.98],["Bb1",48,2,0.98],["G2",52,2,0.92],["A2",54,1,0.94],["A2",55,1,0.96],["D2",56,4,1.0],["D2",60,4,0.75]] },
+        { id: "bass_drum", name: "Gran Cassa (Bass Drum)", family: "percussion", instrument: "bass_drum", articulation: "staccato", volume: 0.90, pan: 0.0, reverb: 0.48, mute: false, solo: false, notes: [["C1",0,2,0.65],["C1",16,2,0.72],["C1",32,2,0.85],["C1",36,2,0.85],["C1",40,2,0.9],["C1",44,2,0.94],["C1",48,3,1.0],["C1",52,2,0.94],["C1",56,4,1.0]] }
+      ]
+    }
+  }
+];
+/* === AGENT_LIBRARY_END === */
+
+const LIB_STORAGE_KEY = "symphonia_user_library_v1";
+function getUserLibrary() {
+  try { return JSON.parse(localStorage.getItem(LIB_STORAGE_KEY) || "[]"); } catch { return []; }
+}
+function saveUserLibrary(list) {
+  try { localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(list)); } catch {}
+}
+function getAllLibraryItems() {
+  return [...AGENT_LIBRARY, ...getUserLibrary()];
+}
+
+const libraryModal = document.getElementById("library-modal");
+const libraryListEl = document.getElementById("library-list");
+
+function renderLibrary() {
+  const items = getAllLibraryItems();
+  document.getElementById("lib-count").textContent = String(items.length);
+  libraryListEl.innerHTML = "";
+  items.forEach(item => {
+    const isCurrent = state.score.title === item.score.title;
+    const isUser = Boolean(item.isUser);
+    const card = document.createElement("div");
+    card.className = `p-3 rounded-xl border transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isCurrent ? "border-[var(--primary)] bg-[var(--primary)]/10" : "border-[var(--border)] bg-[var(--background)]"}`;
+    card.innerHTML = `
+      <div class="min-w-0 space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-semibold truncate">${item.score.title}</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${item.tag || "Saved Score"}</span>
+          ${isCurrent ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Active</span>' : ""}
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">${item.description || ""}</p>
+        <div class="text-xs font-mono text-[var(--muted-foreground)]">${item.score.bpm} BPM · ${item.score.bars} Bars · ${item.score.tracks.length} Tracks</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button data-load="${item.id}" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">Load</button>
+        ${isUser ? `<button data-del="${item.id}" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--error)] text-xs cursor-pointer">Delete</button>` : ""}
+      </div>
+    `;
+    card.addEventListener("click", (e) => {
+      if (e.target.dataset.load) {
+        window.DAW.loadScore(item.score);
+        renderLibrary();
+        libraryModal.classList.add("hidden");
+      } else if (e.target.dataset.del) {
+        saveUserLibrary(getUserLibrary().filter(x => x.id !== item.id));
+        renderLibrary();
+      }
+    });
+    libraryListEl.appendChild(card);
+  });
+}
+
+document.getElementById("btn-library").addEventListener("click", () => {
+  renderLibrary();
+  libraryModal.classList.remove("hidden");
+});
+document.getElementById("btn-close-library").addEventListener("click", () => libraryModal.classList.add("hidden"));
+document.getElementById("btn-save-to-lib").addEventListener("click", () => {
+  const list = getUserLibrary();
+  const copy = JSON.parse(JSON.stringify(state.score));
+  const id = "user_" + Date.now();
+  list.unshift({
+    id,
+    isUser: true,
+    tag: "User Saved",
+    description: `Saved on ${new Date().toLocaleDateString()}`,
+    score: copy
+  });
+  saveUserLibrary(list);
+  renderLibrary();
+  setStatus("Saved '" + copy.title + "' to Library");
+});
+
+window.DAW.listLibrary = () => getAllLibraryItems().map(i => ({ id: i.id, title: i.score.title, bpm: i.score.bpm, bars: i.score.bars }));
+window.DAW.loadFromLibrary = (id) => {
+  const found = getAllLibraryItems().find(i => i.id === id);
+  if (found) window.DAW.loadScore(found.score);
+};
+
 // Init
 renderHeaderMeta();
 renderTrackHeaders();
 syncPianoRollSelectors();
 renderMixer();
+renderLibrary();
 setView("arrangement");
 updateTransportReadout();
 requestAnimationFrame(animLoop);
