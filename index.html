@@ -155,16 +155,39 @@
         <button data-view="pianoroll" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Piano Roll</button>
         <button data-view="mixer" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Mixer</button>
       </div>
-      <button id="btn-sound-mode" class="ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-[#15803d] font-semibold text-xs cursor-pointer" title="Switch between Real Recorded Acoustic Samples and Built-in Web Audio Synth">🎻 Real Samples</button>
-      <select id="soundfont-bank-select" class="ios-glass-btn rounded-full px-2.5 py-1.5 text-xs font-medium cursor-pointer focus:outline-none" title="Public Free SoundFont Library">
-        <option value="MusyngKite">MusyngKite (Orchestral)</option>
-        <option value="FluidR3_GM">FluidR3 GM (Studio)</option>
-        <option value="FatBoy">FatBoy (Cinematic)</option>
-      </select>
+
+      <!-- Unified Soundfont Popover Button -->
+      <div class="relative">
+        <button id="btn-soundfont-menu" class="ios-btn ios-glass-btn px-3.5 py-1.5 rounded-full text-[#15803d] font-semibold text-xs cursor-pointer flex items-center gap-1.5" title="Soundfont & Audio Source">
+          <span>Soundfont</span>
+          <span class="text-[10px] opacity-70">▾</span>
+        </button>
+        <div id="soundfont-popover" class="hidden absolute right-0 mt-2 w-60 ios-glass rounded-2xl p-1.5 z-40 text-xs shadow-xl">
+          <div class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#6e6e73]">Public SoundFonts</div>
+          <button data-sf-opt="MusyngKite" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 flex items-center justify-between cursor-pointer"><span>🎻 MusyngKite (Orchestral)</span><span class="sf-check text-[#007aff] font-bold">✓</span></button>
+          <button data-sf-opt="FluidR3_GM" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 flex items-center justify-between cursor-pointer"><span>🎹 FluidR3 GM (Studio)</span><span class="sf-check text-[#007aff] font-bold hidden">✓</span></button>
+          <button data-sf-opt="FatBoy" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 flex items-center justify-between cursor-pointer"><span>🎺 FatBoy (Cinematic)</span><span class="sf-check text-[#007aff] font-bold hidden">✓</span></button>
+          <div class="my-1 border-t border-black/[0.06]"></div>
+          <button data-sf-opt="real_samples" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 flex items-center justify-between cursor-pointer"><span>✨ Real Samples (Auto)</span><span class="sf-check text-[#007aff] font-bold hidden">✓</span></button>
+          <button data-sf-opt="builtin_synth" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 flex items-center justify-between cursor-pointer"><span>🎛 Built-in Synth</span><span class="sf-check text-[#007aff] font-bold hidden">✓</span></button>
+          <div class="my-1 border-t border-black/[0.06]"></div>
+          <button data-sf-opt="sample_mic" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 text-[#ff3b30] font-semibold flex items-center justify-between cursor-pointer"><span>🎤 Sample with Mic</span></button>
+        </div>
+      </div>
+
       <button id="btn-library" class="ios-btn ios-glass-btn px-3.5 py-1.5 rounded-full text-[#007aff] font-semibold text-xs cursor-pointer">Library (<span id="lib-count">3</span>)</button>
-      <button id="btn-json" class="ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer">Score</button>
-      <button id="btn-midi" class="ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer">MIDI</button>
-      <button id="btn-wav" class="ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer">WAV</button>
+
+      <!-- Unified Download Icon Button (Score, MIDI, WAV) -->
+      <div class="relative">
+        <button id="btn-download-menu" class="ios-btn ios-glass-btn w-8 h-8 rounded-full flex items-center justify-center cursor-pointer" title="Download / Export (Score, MIDI, WAV)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <div id="download-popover" class="hidden absolute right-0 mt-2 w-44 ios-glass rounded-2xl p-1.5 z-40 text-xs shadow-xl">
+          <button id="btn-json" class="w-full text-left px-3 py-1.5 rounded-xl hover:bg-black/5 font-medium cursor-pointer">Score JSON</button>
+          <button id="btn-midi" class="w-full text-left px-3 py-1.5 rounded-xl hover:bg-black/5 font-medium cursor-pointer">Export MIDI (.mid)</button>
+          <button id="btn-wav" class="w-full text-left px-3 py-1.5 rounded-xl hover:bg-black/5 font-medium cursor-pointer">Render WAV (.wav)</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -174,12 +197,19 @@
     <!-- ARRANGEMENT VIEW -->
     <section id="view-arrangement" class="flex-1 flex flex-col min-h-0">
       <div class="px-4 py-2 border-b border-black/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e73]">
-        <div class="flex items-center gap-3">
-          <span>Tap a track for Piano Roll · Tap timeline to seek</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-toggle-sidebar" class="ios-btn ios-glass-btn px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer" title="Hide / Show Orchestral Sections Panel">◧ Hide Sections</button>
           <span id="section-readout" class="px-2.5 py-0.5 rounded-full ios-pill font-medium text-[#1d1d1f]"></span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-add-track" class="ios-btn ios-glass-btn px-3 py-1 rounded-full text-[#007aff] font-semibold text-xs cursor-pointer" title="Add a new track with any public library instrument">+ Add Track</button>
+          <!-- + Add Track Popover -->
+          <div class="relative">
+            <button id="btn-add-track" class="ios-btn ios-glass-btn px-3 py-1 rounded-full text-[#007aff] font-semibold text-xs cursor-pointer" title="Add a new track">+ Add Track ▾</button>
+            <div id="add-track-popover" class="hidden absolute right-0 mt-2 w-52 ios-glass rounded-2xl p-1.5 z-40 text-xs shadow-xl">
+              <button id="btn-add-piano-track" class="w-full text-left px-3 py-2 rounded-xl hover:bg-black/5 font-medium text-[#1d1d1f] cursor-pointer">🎹 Piano Roll Instruments</button>
+              <button id="btn-add-mic-track" class="w-full text-left px-3 py-2 rounded-xl hover:bg-black/5 font-semibold text-[#ff3b30] cursor-pointer">🎤 Record with Mic</button>
+            </div>
+          </div>
           <label class="flex items-center gap-2">
             Zoom
             <input id="zoom-slider" type="range" min="40" max="160" value="80" class="w-24" />
@@ -187,9 +217,33 @@
         </div>
       </div>
 
+      <!-- Mic Recording Toolbar (shown when a Mic / Audio Track is active) -->
+      <div id="mic-toolbar" class="hidden px-4 py-2 border-b border-black/[0.06] bg-[#fff5f5]/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-semibold text-[#ff3b30] mr-1">🎤 Mic Studio:</span>
+          <button id="btn-mic-rec" class="ios-btn px-3 py-1 rounded-full bg-[#ff3b30] text-white font-semibold cursor-pointer">● Record</button>
+          <button id="btn-mic-stop" class="ios-btn ios-glass-btn px-3 py-1 rounded-full font-medium cursor-pointer">■ Stop</button>
+          <div class="ios-pill rounded-full px-2.5 py-0.5 flex items-center gap-1">
+            <button id="btn-mic-rec-beats" class="font-medium text-[#1d1d1f] hover:text-[#007aff] cursor-pointer">Record for</button>
+            <input id="mic-beats-input" type="number" min="1" max="64" value="8" class="w-9 bg-transparent text-center font-mono font-semibold text-[#1d1d1f] focus:outline-none" />
+            <span class="text-[#6e6e73]">beats</span>
+          </div>
+          <button id="btn-mic-timer" class="ios-btn ios-glass-btn px-3 py-1 rounded-full font-medium cursor-pointer">⏱ Record after 3s</button>
+          <button id="btn-mic-select" class="ios-btn ios-glass-btn px-3 py-1 rounded-full font-medium cursor-pointer">⬚ Select</button>
+        </div>
+        <!-- Clip Actions (shown when a recorded clip is selected) -->
+        <div id="mic-clip-actions" class="hidden flex items-center gap-1.5">
+          <span class="text-[#6e6e73] font-medium">Clip:</span>
+          <button id="btn-clip-move-left" class="ios-btn ios-glass-btn px-2.5 py-1 rounded-full font-medium cursor-pointer" title="Move Clip Left (-1 beat)">← Move</button>
+          <button id="btn-clip-move-right" class="ios-btn ios-glass-btn px-2.5 py-1 rounded-full font-medium cursor-pointer" title="Move Clip Right (+1 beat)">Move →</button>
+          <button id="btn-clip-duplicate" class="ios-btn ios-glass-btn px-2.5 py-1 rounded-full font-medium cursor-pointer">Duplicate</button>
+          <button id="btn-clip-delete" class="ios-btn ios-glass-btn px-2.5 py-1 rounded-full text-[#ff3b30] font-semibold cursor-pointer">Delete</button>
+        </div>
+      </div>
+
       <div class="flex-1 flex min-h-0 overflow-hidden">
         <!-- Track Headers -->
-        <div id="track-headers" class="w-56 sm:w-64 shrink-0 border-r border-black/[0.06] bg-white/60 overflow-y-auto daw-scroll">
+        <div id="track-headers" class="w-56 sm:w-64 shrink-0 border-r border-black/[0.06] bg-white/60 overflow-y-auto daw-scroll transition-all">
           <!-- Populated dynamically -->
         </div>
         <!-- Timeline Canvas -->
@@ -202,38 +256,51 @@
     <!-- PIANO ROLL VIEW -->
     <section id="view-pianoroll" class="hidden flex-1 flex flex-col min-h-0">
       <div class="px-4 py-2.5 border-b border-black/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
           <label class="flex items-center gap-1.5 text-[#6e6e73]">
             Track
             <select id="pr-track-select" class="ios-glass-btn rounded-full px-3 py-1 text-xs focus:outline-none"></select>
           </label>
-          <label class="flex items-center gap-1.5 text-[#6e6e73]">
-            Instrument
-            <select id="pr-instrument-select" class="ios-glass-btn rounded-full px-3 py-1 text-xs focus:outline-none max-w-[200px]"></select>
-          </label>
-          <label class="flex items-center gap-1.5 text-[#6e6e73]">
-            Articulation
-            <select id="pr-articulation-select" class="ios-glass-btn rounded-full px-3 py-1 text-xs focus:outline-none">
-              <option value="arco">Arco / Sustain</option>
-              <option value="staccato">Staccato</option>
-              <option value="pizzicato">Pizzicato</option>
-              <option value="tremolo">Tremolo</option>
-              <option value="marcato">Marcato / Brass Swell</option>
-            </select>
-          </label>
-          <!-- iOS Vertical Key Height Zoom Rocker -->
-          <div class="ios-pill rounded-full p-0.5 flex items-center gap-0.5" title="Zoom Piano Key Row Height">
-            <button id="btn-pr-zoom-out" class="ios-btn ios-glass-btn w-7 h-6 rounded-full text-sm font-semibold leading-none flex items-center justify-center cursor-pointer" title="Smaller Piano Rows">−</button>
-            <span id="pr-row-readout" class="px-2 font-mono text-[11px] font-medium text-[#1d1d1f] tabular-nums">18px</span>
-            <button id="btn-pr-zoom-in" class="ios-btn ios-glass-btn w-7 h-6 rounded-full text-sm font-semibold leading-none flex items-center justify-center cursor-pointer" title="Bigger Piano Rows">+</button>
+
+          <!-- Instrument Audition Popover -->
+          <div class="relative">
+            <button id="btn-pr-inst-picker" class="ios-btn ios-glass-btn rounded-full px-3 py-1 text-xs font-medium cursor-pointer flex items-center gap-1.5 max-w-[200px]">
+              <span id="pr-inst-label" class="truncate">Cello</span>
+              <span class="text-[10px] opacity-70">▾</span>
+            </button>
+            <div id="pr-inst-popover" class="hidden absolute left-0 mt-2 w-72 max-h-80 overflow-y-auto daw-scroll ios-glass rounded-2xl p-1.5 z-40 text-xs shadow-xl"></div>
           </div>
-          <span class="text-[#6e6e73] hidden md:inline">Tap grid to add/remove note</span>
+
+          <!-- Articulation Audition Popover -->
+          <div class="relative">
+            <button id="btn-pr-art-picker" class="ios-btn ios-glass-btn rounded-full px-3 py-1 text-xs font-medium cursor-pointer flex items-center gap-1.5">
+              <span id="pr-art-label">Arco / Sustain</span>
+              <span class="text-[10px] opacity-70">▾</span>
+            </button>
+            <div id="pr-art-popover" class="hidden absolute left-0 mt-2 w-56 ios-glass rounded-2xl p-1.5 z-40 text-xs shadow-xl"></div>
+          </div>
+
+          <!-- Desktop-only Horizontal & Vertical Zoom Rockers (hidden on mobile/touch) -->
+          <div id="pr-desktop-zoom" class="hidden items-center gap-1.5">
+            <div class="ios-pill rounded-full p-0.5 flex items-center gap-0.5" title="Horizontal Zoom (Timeline Width)">
+              <span class="pl-2 pr-1 text-[10px] font-semibold text-[#6e6e73]">H</span>
+              <button id="btn-pr-hzoom-out" class="ios-btn ios-glass-btn w-6 h-6 rounded-full text-sm font-semibold leading-none flex items-center justify-center cursor-pointer">−</button>
+              <button id="btn-pr-hzoom-in" class="ios-btn ios-glass-btn w-6 h-6 rounded-full text-sm font-semibold leading-none flex items-center justify-center cursor-pointer">+</button>
+            </div>
+            <div class="ios-pill rounded-full p-0.5 flex items-center gap-0.5" title="Vertical Zoom (Row Height)">
+              <span class="pl-2 pr-1 text-[10px] font-semibold text-[#6e6e73]">V</span>
+              <button id="btn-pr-zoom-out" class="ios-btn ios-glass-btn w-6 h-6 rounded-full text-sm font-semibold leading-none flex items-center justify-center cursor-pointer">−</button>
+              <button id="btn-pr-zoom-in" class="ios-btn ios-glass-btn w-6 h-6 rounded-full text-sm font-semibold leading-none flex items-center justify-center cursor-pointer">+</button>
+            </div>
+          </div>
+
+          <span class="text-[#6e6e73] hidden lg:inline">Tap to add/remove · Long-press note to resize</span>
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-audition-track" class="ios-btn ios-glass-btn px-3.5 py-1 rounded-full text-xs font-medium cursor-pointer">Solo &amp; Play</button>
         </div>
       </div>
-      <div id="pr-scroll" class="flex-1 overflow-auto daw-scroll bg-white/85 relative">
+      <div id="pr-scroll" class="flex-1 overflow-auto daw-scroll bg-white/85 relative touch-none">
         <canvas id="pr-canvas" class="block cursor-crosshair"></canvas>
       </div>
     </section>
@@ -1711,7 +1778,7 @@ function scheduleWindow() {
     if (tr.mute || (anySolo && !tr.solo)) continue;
     const node = engine.trackNodes.get(tr.id);
     if (!node) continue;
-    for (const n of tr.notes) {
+    for (const n of tr.notes || []) {
       const nb = n[1];
       if (nb >= state.nextScheduleBeat && nb < windowEnd) {
         const audioTime = state.playStartAudioTime + (nb - state.playStartBeat) * secPerBeat;
@@ -1719,6 +1786,24 @@ function scheduleWindow() {
           const midi = noteToMidi(n[0]);
           const durSec = Math.max(0.05, n[2] * secPerBeat);
           engine.triggerNote(engine.ctx, node.gain, tr, midi, Math.max(now, audioTime), durSec, n[3] ?? 0.75);
+        }
+      }
+    }
+    if (tr.type === "audio" && Array.isArray(tr.clips)) {
+      for (const clip of tr.clips) {
+        if (!clip.buffer) continue;
+        const cb = clip.startBeat;
+        if (cb >= state.nextScheduleBeat && cb < windowEnd) {
+          const audioTime = state.playStartAudioTime + (cb - state.playStartBeat) * secPerBeat;
+          if (audioTime >= now - 0.05) {
+            const src = engine.ctx.createBufferSource();
+            src.buffer = clip.buffer;
+            src.connect(node.gain);
+            src.start(Math.max(now, audioTime));
+            const cleanup = () => { try { src.stop(); } catch {} engine.activeVoices.delete(cleanup); };
+            engine.activeVoices.add(cleanup);
+            setTimeout(() => engine.activeVoices.delete(cleanup), Math.max(200, (clip.buffer.duration + 0.5) * 1000));
+          }
         }
       }
     }
@@ -1774,39 +1859,162 @@ function renderHeaderMeta() {
   document.getElementById("note-count").textContent = `${totalN} notes`;
 }
 
+function toggleTrackSidebar(forceHide) {
+  const panel = document.getElementById("track-headers");
+  const btn = document.getElementById("btn-toggle-sidebar");
+  const isHidden = typeof forceHide === "boolean" ? forceHide : !panel.classList.contains("hidden");
+  panel.classList.toggle("hidden", isHidden);
+  if (btn) btn.textContent = isHidden ? "◧ Show Sections" : "◧ Hide Sections";
+}
+
+function openTrackActionMenu(tr, anchorEl) {
+  document.querySelectorAll(".track-action-popover").forEach(el => el.remove());
+  const pop = document.createElement("div");
+  pop.className = "track-action-popover fixed ios-glass rounded-2xl p-1.5 z-50 text-xs shadow-xl w-44";
+  const r = anchorEl.getBoundingClientRect();
+  pop.style.left = Math.min(window.innerWidth - 190, Math.max(8, r.left)) + "px";
+  pop.style.top = Math.min(window.innerHeight - 230, r.bottom + 6) + "px";
+
+  const actions = [
+    { id: "edit", label: tr.type === "audio" ? "🎤 Open Mic Tools" : "🎹 Edit in Piano Roll" },
+    { id: "rename", label: "✏️ Rename" },
+    { id: "duplicate", label: "❐ Duplicate" },
+    { id: "mute", label: tr.mute ? "🔊 Unmute (M)" : "🔇 Mute (M)" },
+    { id: "solo", label: tr.solo ? "★ Unsolo (S)" : "☆ Solo (S)" },
+    { id: "delete", label: "🗑 Delete", danger: true }
+  ];
+
+  actions.forEach(act => {
+    const b = document.createElement("button");
+    b.className = `w-full text-left px-3 py-1.5 rounded-xl hover:bg-black/5 cursor-pointer font-medium ${act.danger ? "text-[#ff3b30] font-semibold" : "text-[#1d1d1f]"}`;
+    b.textContent = act.label;
+    b.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      pop.remove();
+      if (act.id === "edit") {
+        state.selectedTrackId = tr.id;
+        syncPianoRollSelectors();
+        if (tr.type === "audio") {
+          syncMicToolbar();
+          setStatus(`Mic Studio ready on "${tr.name}"`);
+        } else {
+          setView("pianoroll");
+        }
+      } else if (act.id === "rename") {
+        const nextName = prompt("Rename section:", tr.name);
+        if (nextName && nextName.trim()) {
+          tr.name = nextName.trim();
+          renderTrackHeaders();
+          syncPianoRollSelectors();
+          renderMixer();
+          setStatus(`Renamed section to "${tr.name}"`);
+        }
+      } else if (act.id === "duplicate") {
+        const copy = JSON.parse(JSON.stringify(tr));
+        copy.id = "track_" + Date.now();
+        copy.name = tr.name + " (Copy)";
+        // Preserve AudioBuffer references on audio clips
+        if (tr.clips && copy.clips) {
+          copy.clips.forEach((c, i) => { c.buffer = tr.clips[i].buffer; c.id = "clip_" + Date.now() + "_" + i; });
+        }
+        const idx = state.score.tracks.findIndex(t => t.id === tr.id);
+        state.score.tracks.splice(idx + 1, 0, copy);
+        state.selectedTrackId = copy.id;
+        engine.rebuildTracks(state.score);
+        renderHeaderMeta();
+        renderTrackHeaders();
+        syncPianoRollSelectors();
+        renderMixer();
+        drawAllCanvases();
+        setStatus(`Duplicated "${tr.name}"`);
+      } else if (act.id === "mute") {
+        tr.mute = !tr.mute;
+        engine.updateMix(state.score);
+        renderTrackHeaders();
+        renderMixer();
+      } else if (act.id === "solo") {
+        tr.solo = !tr.solo;
+        engine.updateMix(state.score);
+        renderTrackHeaders();
+        renderMixer();
+      } else if (act.id === "delete") {
+        if (state.score.tracks.length <= 1) {
+          setStatus("Cannot delete the last remaining track");
+          return;
+        }
+        state.score.tracks = state.score.tracks.filter(t => t.id !== tr.id);
+        if (state.selectedTrackId === tr.id) {
+          state.selectedTrackId = state.score.tracks[0]?.id || null;
+        }
+        engine.rebuildTracks(state.score);
+        renderHeaderMeta();
+        renderTrackHeaders();
+        syncPianoRollSelectors();
+        renderMixer();
+        drawAllCanvases();
+        syncMicToolbar();
+        setStatus(`Deleted "${tr.name}"`);
+      }
+    });
+    pop.appendChild(b);
+  });
+
+  document.body.appendChild(pop);
+  const closeFn = (ev) => {
+    if (!pop.contains(ev.target) && ev.target !== anchorEl) {
+      pop.remove();
+      document.removeEventListener("click", closeFn);
+    }
+  };
+  setTimeout(() => document.addEventListener("click", closeFn), 0);
+}
+
 function renderTrackHeaders() {
   const container = document.getElementById("track-headers");
   container.innerHTML = "";
 
-  // Ruler spacer
+  // Ruler spacer with Hide button
   const spacer = document.createElement("div");
   spacer.style.height = RULER_H + "px";
-  spacer.className = "border-b border-[var(--border)] px-3 flex items-center text-xs font-medium text-[var(--muted-foreground)] sticky top-0 bg-[var(--card)] z-10";
-  spacer.textContent = "Orchestral Sections";
+  spacer.className = "border-b border-[var(--border)] px-3 flex items-center justify-between text-xs font-medium text-[var(--muted-foreground)] sticky top-0 bg-[var(--card)] z-10";
+  spacer.innerHTML = `<span>Orchestral Sections</span><button id="btn-inline-hide-panel" class="ios-btn px-1.5 py-0.5 rounded-md hover:bg-black/5 text-[11px] cursor-pointer" title="Hide side panel">◧</button>`;
+  spacer.querySelector("#btn-inline-hide-panel").addEventListener("click", (e) => {
+    e.stopPropagation();
+    toggleTrackSidebar(true);
+  });
   container.appendChild(spacer);
 
   state.score.tracks.forEach(tr => {
     const row = document.createElement("div");
     row.style.height = TRACK_ROW_H + "px";
     const isSel = tr.id === state.selectedTrackId;
-    row.className = `px-2.5 border-b border-[var(--border)] flex items-center justify-between gap-1.5 cursor-pointer transition ${isSel ? "bg-[var(--background)]" : "hover:bg-[var(--background)]/50"}`;
-    const col = FAMILY_COLORS[tr.family] || "#60a5fa";
+    row.className = `px-2.5 border-b border-[var(--border)] flex items-center justify-between gap-1.5 cursor-pointer transition ${isSel ? "bg-[#007aff]/[0.08]" : "hover:bg-black/[0.03]"}`;
+    const col = tr.type === "audio" ? "#ff3b30" : (FAMILY_COLORS[tr.family] || "#60a5fa");
+    const subText = tr.type === "audio"
+      ? `🎤 ${(tr.clips || []).length} clip${(tr.clips || []).length === 1 ? "" : "s"}`
+      : `${tr.articulation || "arco"} · ${(tr.notes || []).length}n`;
 
     row.innerHTML = `
       <div class="flex items-center gap-2 min-w-0">
         <span class="w-1.5 h-7 rounded-full shrink-0" style="background:${col}"></span>
         <div class="min-w-0">
           <div class="text-xs font-semibold truncate">${tr.name}</div>
-          <div class="text-xs text-[var(--muted-foreground)] truncate">${tr.articulation} · ${tr.notes.length}n</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">${subText}</div>
         </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
+        ${isSel ? `<button data-actions="${tr.id}" class="w-6 h-6 rounded-full ios-glass-btn text-xs font-bold flex items-center justify-center cursor-pointer" title="Section Options (Edit, Rename, Duplicate, Delete, M, S)">⋯</button>` : ""}
         <button data-mute="${tr.id}" class="w-6 h-6 rounded text-xs font-bold border cursor-pointer ${tr.mute ? "bg-[var(--error)] text-white border-transparent" : "border-[var(--border)] text-[var(--muted-foreground)]"}">M</button>
         <button data-solo="${tr.id}" class="w-6 h-6 rounded text-xs font-bold border cursor-pointer ${tr.solo ? "bg-[var(--warning)] text-black border-transparent" : "border-[var(--border)] text-[var(--muted-foreground)]"}">S</button>
       </div>
     `;
 
     row.addEventListener("click", (e) => {
+      if (e.target.dataset.actions) {
+        e.stopPropagation();
+        openTrackActionMenu(tr, e.target);
+        return;
+      }
       if (e.target.dataset.mute) {
         tr.mute = !tr.mute;
         engine.updateMix(state.score);
@@ -1824,6 +2032,7 @@ function renderTrackHeaders() {
       state.selectedTrackId = tr.id;
       renderTrackHeaders();
       syncPianoRollSelectors();
+      syncMicToolbar();
       drawTimeline();
     });
 
@@ -1898,7 +2107,49 @@ function drawTimeline() {
     ctx.lineTo(w, y + TRACK_ROW_H);
     ctx.stroke();
 
-    if (!tr.notes.length) return;
+    if (tr.type === "audio" && Array.isArray(tr.clips)) {
+      tr.clips.forEach(clip => {
+        const cx = clip.startBeat * pxB;
+        const cw = Math.max(12, clip.durationBeats * pxB);
+        const cy = y + 6;
+        const ch = TRACK_ROW_H - 12;
+        const isClipSel = state.selectedClip && state.selectedClip.trackId === tr.id && state.selectedClip.clipId === clip.id;
+        ctx.fillStyle = tr.mute ? "rgba(150,150,155,0.28)" : (isClipSel ? "rgba(255,59,48,0.28)" : "rgba(255,59,48,0.16)");
+        ctx.strokeStyle = isClipSel ? "#007aff" : "#ff3b30";
+        ctx.lineWidth = isClipSel ? 2 : 1;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(cx, cy, cw, ch, 8) : ctx.rect(cx, cy, cw, ch);
+        ctx.fill();
+        ctx.stroke();
+
+        // Draw mini waveform if AudioBuffer exists
+        if (clip.buffer) {
+          const data = clip.buffer.getChannelData(0);
+          const step = Math.max(1, Math.floor(data.length / Math.max(8, Math.floor(cw / 2))));
+          ctx.strokeStyle = tr.mute ? "#8e8e93" : "#ff3b30";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          const midY = cy + ch / 2;
+          for (let px = 0; px < cw - 4; px += 2) {
+            const idxSample = Math.min(data.length - 1, Math.floor((px / cw) * data.length));
+            let peak = 0;
+            for (let s = 0; s < step && idxSample + s < data.length; s += Math.max(1, Math.floor(step / 8))) {
+              const v = Math.abs(data[idxSample + s]);
+              if (v > peak) peak = v;
+            }
+            const amp = Math.max(1.5, peak * (ch * 0.42));
+            ctx.moveTo(cx + 2 + px, midY - amp);
+            ctx.lineTo(cx + 2 + px, midY + amp);
+          }
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#1d1d1f";
+        ctx.font = "600 10px sans-serif";
+        ctx.fillText(clip.name || "Mic Take", cx + 6, cy + 12);
+      });
+    }
+
+    if (!tr.notes || !tr.notes.length) return;
     let minM = 127, maxM = 0;
     tr.notes.forEach(n => {
       const m = noteToMidi(n[0]);
@@ -1939,8 +2190,17 @@ let PR_ROW_H = 18;
 const PR_MIN_MIDI = 24; // C1
 const PR_MAX_MIDI = 96; // C7
 
+const ARTICULATION_LIST = [
+  ["arco", "Arco / Sustain"],
+  ["staccato", "Staccato"],
+  ["pizzicato", "Pizzicato"],
+  ["tremolo", "Tremolo"],
+  ["marcato", "Marcato / Brass Swell"]
+];
+
 function syncPianoRollSelectors() {
   const sel = document.getElementById("pr-track-select");
+  if (!sel) return;
   sel.innerHTML = "";
   state.score.tracks.forEach(tr => {
     const opt = document.createElement("option");
@@ -1949,24 +2209,13 @@ function syncPianoRollSelectors() {
     if (tr.id === state.selectedTrackId) opt.selected = true;
     sel.appendChild(opt);
   });
-  const instSel = document.getElementById("pr-instrument-select");
-  if (instSel && instSel.options.length === 0) {
-    for (const cat of INSTRUMENT_CATALOG) {
-      const og = document.createElement("optgroup");
-      og.label = cat.group;
-      for (const [id, label] of cat.items) {
-        const opt = document.createElement("option");
-        opt.value = id;
-        opt.textContent = label;
-        og.appendChild(opt);
-      }
-      instSel.appendChild(og);
-    }
-  }
   const cur = state.score.tracks.find(t => t.id === state.selectedTrackId);
   if (cur) {
-    document.getElementById("pr-articulation-select").value = cur.articulation || "arco";
-    if (instSel) instSel.value = cur.instrument || "cello";
+    const instLbl = document.getElementById("pr-inst-label");
+    const artLbl = document.getElementById("pr-art-label");
+    if (instLbl) instLbl.textContent = (INSTRUMENT_META[cur.instrument]?.label) || cur.name || "Cello";
+    const artObj = ARTICULATION_LIST.find(a => a[0] === (cur.articulation || "arco"));
+    if (artLbl) artLbl.textContent = artObj ? artObj[1] : "Arco / Sustain";
   }
 }
 
@@ -2183,53 +2432,91 @@ window.DAW = {
    EVENT WIRING
    ============================================================================ */
 document.getElementById("btn-play").addEventListener("click", () => state.isPlaying ? pausePlayback() : startPlayback());
-document.getElementById("btn-sound-mode").addEventListener("click", () => {
-  engine.useRealSamples = !engine.useRealSamples;
-  const btn = document.getElementById("btn-sound-mode");
-  const lbl = document.getElementById("engine-mode-label");
-  if (engine.useRealSamples) {
-    btn.textContent = "🎻 Real Samples";
-    btn.className = "ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-[#15803d] font-semibold text-xs cursor-pointer";
-    if (lbl) lbl.textContent = `${engine.soundfontBank} Samples + Concert Hall IR`;
-    setStatus(`Switched to Real Acoustic Samples (${engine.soundfontBank})`);
-  } else {
-    btn.textContent = "🎛 Built-in Synth";
-    btn.className = "ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer";
-    if (lbl) lbl.textContent = "Web Audio Synth + Concert Hall IR";
-    setStatus("Switched to Built-in Web Audio Synth");
-  }
+// Helper: close all floating popovers
+function closeAllPopovers(exceptId) {
+  ["soundfont-popover", "download-popover", "add-track-popover", "pr-inst-popover", "pr-art-popover"].forEach(id => {
+    if (id !== exceptId) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    }
+  });
+}
+document.addEventListener("click", () => closeAllPopovers(null));
+
+// 1. Unified Download Icon Menu (Score, MIDI, WAV)
+const btnDownloadMenu = document.getElementById("btn-download-menu");
+const downloadPopover = document.getElementById("download-popover");
+btnDownloadMenu.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const willShow = downloadPopover.classList.contains("hidden");
+  closeAllPopovers(willShow ? "download-popover" : null);
+  downloadPopover.classList.toggle("hidden", !willShow);
 });
-document.getElementById("soundfont-bank-select").addEventListener("change", (e) => {
-  const bank = e.target.value;
-  engine.setSoundfontBank(bank);
-  const lbl = document.getElementById("engine-mode-label");
-  if (engine.useRealSamples && lbl) {
-    lbl.textContent = `${bank} Samples + Concert Hall IR`;
-  }
-  setStatus(`Switched public SoundFont library to ${bank}`);
+downloadPopover.addEventListener("click", () => downloadPopover.classList.add("hidden"));
+
+// 2. Unified Soundfont Menu (MusyngKite, FluidR3_GM, FatBoy, Real Samples, Built-in Synth, Sample with Mic)
+const btnSoundfontMenu = document.getElementById("btn-soundfont-menu");
+const soundfontPopover = document.getElementById("soundfont-popover");
+function syncSoundfontChecks() {
+  soundfontPopover.querySelectorAll(".sf-opt-btn").forEach(btn => {
+    const opt = btn.dataset.sfOpt;
+    const chk = btn.querySelector(".sf-check");
+    if (!chk) return;
+    const active =
+      (engine.useRealSamples && opt === engine.soundfontBank) ||
+      (!engine.useRealSamples && opt === "builtin_synth");
+    chk.classList.toggle("hidden", !active);
+  });
+}
+btnSoundfontMenu.addEventListener("click", (e) => {
+  e.stopPropagation();
+  syncSoundfontChecks();
+  const willShow = soundfontPopover.classList.contains("hidden");
+  closeAllPopovers(willShow ? "soundfont-popover" : null);
+  soundfontPopover.classList.toggle("hidden", !willShow);
 });
-document.getElementById("pr-instrument-select").addEventListener("change", async (e) => {
-  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
-  if (!tr) return;
-  const newInst = e.target.value;
-  const meta = INSTRUMENT_META[newInst];
-  tr.instrument = newInst;
-  if (meta) {
-    tr.family = meta.family;
-    tr.name = meta.label;
-  }
-  renderTrackHeaders();
-  syncPianoRollSelectors();
-  renderMixer();
-  drawAllCanvases();
-  setStatus(`Changed track instrument to ${tr.name}`);
-  if (engine.useRealSamples && SOUNDFONT_MAP[newInst]) {
-    engine.ensureContext();
-    await engine.preloadScoreSamples({ tracks: [tr] }, (msg) => setStatus(msg));
-    setStatus(`Loaded real samples for ${tr.name}`);
-  }
+soundfontPopover.querySelectorAll(".sf-opt-btn").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const opt = btn.dataset.sfOpt;
+    const lbl = document.getElementById("engine-mode-label");
+    soundfontPopover.classList.add("hidden");
+    if (opt === "sample_mic") {
+      addMicTrackAndShowTools();
+      return;
+    }
+    if (opt === "builtin_synth") {
+      engine.useRealSamples = false;
+      if (lbl) lbl.textContent = "Web Audio Synth + Concert Hall IR";
+      setStatus("Switched to Built-in Web Audio Synth");
+    } else if (opt === "real_samples") {
+      engine.useRealSamples = true;
+      if (lbl) lbl.textContent = `${engine.soundfontBank} Samples + Concert Hall IR`;
+      setStatus(`Switched to Real Samples (${engine.soundfontBank})`);
+    } else {
+      engine.useRealSamples = true;
+      engine.setSoundfontBank(opt);
+      if (lbl) lbl.textContent = `${opt} Samples + Concert Hall IR`;
+      setStatus(`Switched Soundfont to ${opt}`);
+    }
+    syncSoundfontChecks();
+  });
 });
-document.getElementById("btn-add-track").addEventListener("click", () => {
+
+// 3. Arrangement Side Panel Toggle
+document.getElementById("btn-toggle-sidebar").addEventListener("click", () => toggleTrackSidebar());
+
+// 4. + Add Track Popover (Piano Roll Instruments vs Record with Mic)
+const btnAddTrack = document.getElementById("btn-add-track");
+const addTrackPopover = document.getElementById("add-track-popover");
+btnAddTrack.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const willShow = addTrackPopover.classList.contains("hidden");
+  closeAllPopovers(willShow ? "add-track-popover" : null);
+  addTrackPopover.classList.toggle("hidden", !willShow);
+});
+document.getElementById("btn-add-piano-track").addEventListener("click", () => {
+  addTrackPopover.classList.add("hidden");
   const idx = state.score.tracks.length + 1;
   const newTrack = {
     id: "track_" + Date.now(),
@@ -2247,13 +2534,318 @@ document.getElementById("btn-add-track").addEventListener("click", () => {
   state.score.tracks.push(newTrack);
   state.selectedTrackId = newTrack.id;
   engine.rebuildTracks(state.score);
+  renderHeaderMeta();
   renderTrackHeaders();
   syncPianoRollSelectors();
   renderMixer();
   drawAllCanvases();
   setView("pianoroll");
-  setStatus(`Added track #${idx}: ${newTrack.name} — pick any of 65+ instruments in the toolbar!`);
+  setStatus(`Added track #${idx}: ${newTrack.name} — pick any of 65+ instruments!`);
 });
+
+function addMicTrackAndShowTools() {
+  addTrackPopover.classList.add("hidden");
+  const count = state.score.tracks.filter(t => t.type === "audio").length + 1;
+  const micTrack = {
+    id: "mic_" + Date.now(),
+    name: `Mic Recording ${count}`,
+    type: "audio",
+    family: "percussion",
+    instrument: "mic_audio",
+    articulation: "arco",
+    volume: 0.90,
+    pan: 0.0,
+    reverb: 0.25,
+    mute: false,
+    solo: false,
+    notes: [],
+    clips: []
+  };
+  state.score.tracks.push(micTrack);
+  state.selectedTrackId = micTrack.id;
+  engine.rebuildTracks(state.score);
+  renderHeaderMeta();
+  renderTrackHeaders();
+  syncPianoRollSelectors();
+  renderMixer();
+  setView("arrangement");
+  syncMicToolbar();
+  drawTimeline();
+  setStatus(`Added "${micTrack.name}" — use the Mic Studio tools above to record!`);
+}
+document.getElementById("btn-add-mic-track").addEventListener("click", addMicTrackAndShowTools);
+
+// 5. Mic Recording Studio & Clip Tools
+let micRecorder = null;
+let micChunks = [];
+let micStream = null;
+let micStartBeat = 0;
+let micAutoStopTimer = null;
+let micCountdownTimer = null;
+state.micSelectMode = false;
+state.selectedClip = null;
+
+function syncMicToolbar() {
+  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+  const bar = document.getElementById("mic-toolbar");
+  const clipActions = document.getElementById("mic-clip-actions");
+  if (!bar) return;
+  const show = tr && tr.type === "audio";
+  bar.classList.toggle("hidden", !show);
+  if (clipActions) {
+    clipActions.classList.toggle("hidden", !(show && state.selectedClip && state.selectedClip.trackId === tr.id));
+  }
+}
+
+async function startMicRecording(maxBeats = 0) {
+  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId && t.type === "audio");
+  if (!tr) { setStatus("Select a Mic Recording track first"); return; }
+  if (micRecorder && micRecorder.state === "recording") return;
+  try {
+    engine.ensureContext();
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    micChunks = [];
+    micStartBeat = state.currentBeat;
+    micRecorder = new MediaRecorder(micStream);
+    micRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) micChunks.push(e.data); };
+    micRecorder.onstop = async () => {
+      if (micAutoStopTimer) { clearTimeout(micAutoStopTimer); micAutoStopTimer = null; }
+      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+      const blob = new Blob(micChunks, { type: micRecorder.mimeType || "audio/webm" });
+      const arr = await blob.arrayBuffer();
+      try {
+        const audioBuf = await engine.ctx.decodeAudioData(arr);
+        const secPerBeat = 60 / state.score.bpm;
+        const durBeats = Math.max(0.5, audioBuf.duration / secPerBeat);
+        const clip = {
+          id: "clip_" + Date.now(),
+          name: `Take ${(tr.clips || []).length + 1}`,
+          startBeat: micStartBeat,
+          durationBeats: durBeats,
+          buffer: audioBuf
+        };
+        tr.clips = tr.clips || [];
+        tr.clips.push(clip);
+        state.selectedClip = { trackId: tr.id, clipId: clip.id };
+        renderTrackHeaders();
+        syncMicToolbar();
+        drawTimeline();
+        setStatus(`Recorded "${clip.name}" (${audioBuf.duration.toFixed(1)}s) on ${tr.name}`);
+      } catch (err) {
+        setStatus("Could not decode recorded mic audio: " + err.message);
+      }
+    };
+    micRecorder.start();
+    setStatus(maxBeats > 0 ? `● Recording ${maxBeats} beats on ${tr.name}…` : `● Recording on ${tr.name}… Press Stop when done.`);
+    if (maxBeats > 0) {
+      const ms = (maxBeats * (60 / state.score.bpm)) * 1000;
+      micAutoStopTimer = setTimeout(() => stopMicRecording(), ms);
+    }
+  } catch (err) {
+    setStatus("Microphone access denied or unavailable: " + err.message);
+  }
+}
+
+function stopMicRecording() {
+  if (micCountdownTimer) { clearInterval(micCountdownTimer); micCountdownTimer = null; }
+  if (micAutoStopTimer) { clearTimeout(micAutoStopTimer); micAutoStopTimer = null; }
+  if (micRecorder && micRecorder.state === "recording") {
+    micRecorder.stop();
+  } else {
+    setStatus("Mic recording stopped");
+  }
+}
+
+document.getElementById("btn-mic-rec").addEventListener("click", () => startMicRecording(0));
+document.getElementById("btn-mic-stop").addEventListener("click", stopMicRecording);
+document.getElementById("btn-mic-rec-beats").addEventListener("click", () => {
+  const b = Math.max(1, Math.min(64, Number(document.getElementById("mic-beats-input").value) || 8));
+  startMicRecording(b);
+});
+document.getElementById("btn-mic-timer").addEventListener("click", () => {
+  if (micCountdownTimer) clearInterval(micCountdownTimer);
+  let left = 3;
+  setStatus(`Recording starts in ${left}s…`);
+  micCountdownTimer = setInterval(() => {
+    left--;
+    if (left <= 0) {
+      clearInterval(micCountdownTimer);
+      micCountdownTimer = null;
+      startMicRecording(0);
+    } else {
+      setStatus(`Recording starts in ${left}s…`);
+    }
+  }, 1000);
+});
+document.getElementById("btn-mic-select").addEventListener("click", () => {
+  state.micSelectMode = !state.micSelectMode;
+  const btn = document.getElementById("btn-mic-select");
+  btn.classList.toggle("text-[#007aff]", state.micSelectMode);
+  btn.classList.toggle("font-semibold", state.micSelectMode);
+  setStatus(state.micSelectMode ? "Select mode ON — tap any recorded clip on the timeline to select it" : "Select mode OFF");
+});
+
+function getSelectedClipObj() {
+  if (!state.selectedClip) return null;
+  const tr = state.score.tracks.find(t => t.id === state.selectedClip.trackId);
+  if (!tr || !tr.clips) return null;
+  const clip = tr.clips.find(c => c.id === state.selectedClip.clipId);
+  return clip ? { tr, clip } : null;
+}
+document.getElementById("btn-clip-move-left").addEventListener("click", () => {
+  const obj = getSelectedClipObj();
+  if (!obj) return;
+  obj.clip.startBeat = Math.max(0, obj.clip.startBeat - 1);
+  drawTimeline();
+});
+document.getElementById("btn-clip-move-right").addEventListener("click", () => {
+  const obj = getSelectedClipObj();
+  if (!obj) return;
+  obj.clip.startBeat = Math.min(totalBeats() - 0.5, obj.clip.startBeat + 1);
+  drawTimeline();
+});
+document.getElementById("btn-clip-duplicate").addEventListener("click", () => {
+  const obj = getSelectedClipObj();
+  if (!obj) return;
+  const dup = {
+    id: "clip_" + Date.now(),
+    name: obj.clip.name + " (Copy)",
+    startBeat: Math.min(totalBeats() - 0.5, obj.clip.startBeat + obj.clip.durationBeats),
+    durationBeats: obj.clip.durationBeats,
+    buffer: obj.clip.buffer
+  };
+  obj.tr.clips.push(dup);
+  state.selectedClip = { trackId: obj.tr.id, clipId: dup.id };
+  renderTrackHeaders();
+  syncMicToolbar();
+  drawTimeline();
+  setStatus(`Duplicated "${obj.clip.name}"`);
+});
+document.getElementById("btn-clip-delete").addEventListener("click", () => {
+  const obj = getSelectedClipObj();
+  if (!obj) return;
+  obj.tr.clips = obj.tr.clips.filter(c => c.id !== obj.clip.id);
+  state.selectedClip = null;
+  renderTrackHeaders();
+  syncMicToolbar();
+  drawTimeline();
+  setStatus(`Deleted "${obj.clip.name}"`);
+});
+
+// 6. Piano Roll Instrument & Articulation Audition Popovers (with ▶ hear buttons!)
+async function auditionInstrumentSound(instId, artOverride) {
+  engine.ensureContext();
+  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId) || { id: "__preview__", volume: 0.85, pan: 0, reverb: 0.35 };
+  const fakeTrack = { ...tr, instrument: instId, articulation: artOverride || tr.articulation || "arco" };
+  const sfName = engine.useRealSamples ? SOUNDFONT_MAP[instId] : null;
+  if (sfName) {
+    await engine._loadSample(sfName, engine._anchorMidi(60));
+  }
+  const dest = engine.masterGain || engine.ctx.destination;
+  const dur = fakeTrack.articulation === "staccato" || fakeTrack.articulation === "pizzicato" ? 0.25 : 0.75;
+  engine.triggerNote(engine.ctx, dest, fakeTrack, 60, engine.ctx.currentTime + 0.01, dur, 0.85);
+}
+
+const btnPrInstPicker = document.getElementById("btn-pr-inst-picker");
+const prInstPopover = document.getElementById("pr-inst-popover");
+function buildInstPopover() {
+  prInstPopover.innerHTML = "";
+  const cur = state.score.tracks.find(t => t.id === state.selectedTrackId);
+  for (const cat of INSTRUMENT_CATALOG) {
+    const hdr = document.createElement("div");
+    hdr.className = "px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#6e6e73]";
+    hdr.textContent = cat.group;
+    prInstPopover.appendChild(hdr);
+    for (const [id, label] of cat.items) {
+      const row = document.createElement("div");
+      row.className = `flex items-center justify-between gap-1 px-2 py-1 rounded-xl hover:bg-black/5 ${cur && cur.instrument === id ? "bg-[#007aff]/10 font-semibold text-[#007aff]" : "text-[#1d1d1f]"}`;
+      const nameBtn = document.createElement("button");
+      nameBtn.className = "flex-1 text-left truncate cursor-pointer py-0.5";
+      nameBtn.textContent = label;
+      nameBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        prInstPopover.classList.add("hidden");
+        const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+        if (!tr) return;
+        const meta = INSTRUMENT_META[id];
+        tr.instrument = id;
+        if (meta) { tr.family = meta.family; tr.name = meta.label; }
+        renderTrackHeaders();
+        syncPianoRollSelectors();
+        renderMixer();
+        drawAllCanvases();
+        setStatus(`Changed instrument to ${tr.name}`);
+        if (engine.useRealSamples && SOUNDFONT_MAP[id]) {
+          engine.ensureContext();
+          await engine.preloadScoreSamples({ tracks: [tr] }, (msg) => setStatus(msg));
+          setStatus(`Loaded real samples for ${tr.name}`);
+        }
+      });
+      const hearBtn = document.createElement("button");
+      hearBtn.className = "ios-btn ios-glass-btn w-6 h-6 rounded-full flex items-center justify-center text-[10px] text-[#007aff] shrink-0 cursor-pointer";
+      hearBtn.title = `Hear ${label}`;
+      hearBtn.textContent = "▶";
+      hearBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        auditionInstrumentSound(id);
+      });
+      row.appendChild(nameBtn);
+      row.appendChild(hearBtn);
+      prInstPopover.appendChild(row);
+    }
+  }
+}
+btnPrInstPicker.addEventListener("click", (e) => {
+  e.stopPropagation();
+  buildInstPopover();
+  const willShow = prInstPopover.classList.contains("hidden");
+  closeAllPopovers(willShow ? "pr-inst-popover" : null);
+  prInstPopover.classList.toggle("hidden", !willShow);
+});
+
+const btnPrArtPicker = document.getElementById("btn-pr-art-picker");
+const prArtPopover = document.getElementById("pr-art-popover");
+function buildArtPopover() {
+  prArtPopover.innerHTML = "";
+  const cur = state.score.tracks.find(t => t.id === state.selectedTrackId);
+  for (const [val, label] of ARTICULATION_LIST) {
+    const row = document.createElement("div");
+    row.className = `flex items-center justify-between gap-1 px-2 py-1 rounded-xl hover:bg-black/5 ${cur && (cur.articulation || "arco") === val ? "bg-[#007aff]/10 font-semibold text-[#007aff]" : "text-[#1d1d1f]"}`;
+    const nameBtn = document.createElement("button");
+    nameBtn.className = "flex-1 text-left truncate cursor-pointer py-0.5";
+    nameBtn.textContent = label;
+    nameBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      prArtPopover.classList.add("hidden");
+      const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+      if (!tr) return;
+      tr.articulation = val;
+      renderTrackHeaders();
+      syncPianoRollSelectors();
+      setStatus(`Set ${tr.name} articulation to ${label}`);
+    });
+    const hearBtn = document.createElement("button");
+    hearBtn.className = "ios-btn ios-glass-btn w-6 h-6 rounded-full flex items-center justify-center text-[10px] text-[#007aff] shrink-0 cursor-pointer";
+    hearBtn.title = `Hear ${label}`;
+    hearBtn.textContent = "▶";
+    hearBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+      auditionInstrumentSound(tr ? tr.instrument : "cello", val);
+    });
+    row.appendChild(nameBtn);
+    row.appendChild(hearBtn);
+    prArtPopover.appendChild(row);
+  }
+}
+btnPrArtPicker.addEventListener("click", (e) => {
+  e.stopPropagation();
+  buildArtPopover();
+  const willShow = prArtPopover.classList.contains("hidden");
+  closeAllPopovers(willShow ? "pr-art-popover" : null);
+  prArtPopover.classList.toggle("hidden", !willShow);
+});
+
 document.getElementById("btn-stop").addEventListener("click", stopPlayback);
 
 const btnLoop = document.getElementById("btn-loop");
@@ -2306,27 +2898,38 @@ function setView(v) {
 }
 document.querySelectorAll(".view-tab").forEach(btn => btn.addEventListener("click", () => setView(btn.dataset.view)));
 
-// Timeline click-to-seek
+// Timeline click-to-seek & recorded clip selection
 document.getElementById("timeline-canvas").addEventListener("mousedown", (e) => {
   const rect = e.target.getBoundingClientRect();
   const x = e.clientX - rect.left;
-  seekToBeat(x / state.zoomPxPerBeat);
+  const y = e.clientY - rect.top;
+  const beat = x / state.zoomPxPerBeat;
+
+  if (y >= RULER_H) {
+    const trIdx = Math.floor((y - RULER_H) / TRACK_ROW_H);
+    const tr = state.score.tracks[trIdx];
+    if (tr && tr.type === "audio" && Array.isArray(tr.clips)) {
+      const hit = tr.clips.find(c => beat >= c.startBeat && beat <= c.startBeat + c.durationBeats);
+      if (hit) {
+        state.selectedTrackId = tr.id;
+        state.selectedClip = { trackId: tr.id, clipId: hit.id };
+        renderTrackHeaders();
+        syncMicToolbar();
+        drawTimeline();
+        setStatus(`Selected clip "${hit.name}" — use Move, Duplicate, or Delete above`);
+        return;
+      }
+    }
+  }
+  seekToBeat(beat);
 });
 
-// Piano Roll selectors & note editing
+// Piano Roll selectors & note editing (with long-press to resize note length + 2-finger pinch zoom)
 document.getElementById("pr-track-select").addEventListener("change", (e) => {
   state.selectedTrackId = e.target.value;
   syncPianoRollSelectors();
   renderTrackHeaders();
   drawPianoRoll();
-});
-
-document.getElementById("pr-articulation-select").addEventListener("change", (e) => {
-  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
-  if (tr) {
-    tr.articulation = e.target.value;
-    renderTrackHeaders();
-  }
 });
 
 document.getElementById("btn-audition-track").addEventListener("click", () => {
@@ -2337,10 +2940,16 @@ document.getElementById("btn-audition-track").addEventListener("click", () => {
   startPlayback();
 });
 
-document.getElementById("pr-canvas").addEventListener("mousedown", (e) => {
-  const rect = e.target.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
+const prCanvasEl = document.getElementById("pr-canvas");
+let prLongPressTimer = null;
+let prResizingNote = null;
+let prDidResize = false;
+let prPinchState = null;
+
+function prHandlePointerDown(clientX, clientY) {
+  const rect = prCanvasEl.getBoundingClientRect();
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
   const pxB = Math.max(48, state.zoomPxPerBeat);
 
   if (y < RULER_H && x > PR_KEY_W) {
@@ -2355,19 +2964,124 @@ document.getElementById("pr-canvas").addEventListener("mousedown", (e) => {
   const midi = PR_MAX_MIDI - Math.floor((y - RULER_H) / PR_ROW_H);
   const beatRaw = (x - PR_KEY_W) / pxB;
   const beatSnap = Math.floor(beatRaw * 2) / 2;
-
   const existingIdx = tr.notes.findIndex(n => noteToMidi(n[0]) === midi && beatRaw >= n[1] && beatRaw <= n[1] + n[2]);
+
+  prDidResize = false;
+  prResizingNote = null;
+  if (prLongPressTimer) clearTimeout(prLongPressTimer);
+
   if (existingIdx >= 0) {
-    tr.notes.splice(existingIdx, 1);
+    const noteRef = tr.notes[existingIdx];
+    // Long-press (~350ms) enters note-length resize mode instead of deleting
+    prLongPressTimer = setTimeout(() => {
+      prResizingNote = noteRef;
+      prDidResize = true;
+      setStatus(`Resizing note ${noteRef[0]} — drag left/right to adjust length (${noteRef[2]} beats)`);
+    }, 350);
   } else {
     tr.notes.push([midiToName(midi), beatSnap, 1, 0.78]);
     engine.ensureContext();
     const node = engine.trackNodes.get(tr.id);
     if (node) engine.triggerNote(engine.ctx, node.gain, tr, midi, engine.ctx.currentTime, 0.45, 0.78);
+    renderHeaderMeta();
+    renderTrackHeaders();
+    drawAllCanvases();
   }
-  renderHeaderMeta();
-  renderTrackHeaders();
-  drawAllCanvases();
+}
+
+function prHandlePointerMove(clientX) {
+  if (!prResizingNote) return;
+  const rect = prCanvasEl.getBoundingClientRect();
+  const x = clientX - rect.left;
+  const pxB = Math.max(48, state.zoomPxPerBeat);
+  const beatRaw = (x - PR_KEY_W) / pxB;
+  const newDur = Math.max(0.25, Math.round((beatRaw - prResizingNote[1]) * 4) / 4);
+  if (newDur !== prResizingNote[2]) {
+    prResizingNote[2] = newDur;
+    setStatus(`Note ${prResizingNote[0]} length: ${newDur} beats`);
+    drawAllCanvases();
+  }
+}
+
+function prHandlePointerUp(clientX, clientY) {
+  if (prLongPressTimer) {
+    clearTimeout(prLongPressTimer);
+    prLongPressTimer = null;
+    // Short tap on existing note -> delete it
+    if (!prDidResize && clientX !== null && clientY !== null) {
+      const rect = prCanvasEl.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const pxB = Math.max(48, state.zoomPxPerBeat);
+      const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+      if (tr && x > PR_KEY_W && y >= RULER_H) {
+        const midi = PR_MAX_MIDI - Math.floor((y - RULER_H) / PR_ROW_H);
+        const beatRaw = (x - PR_KEY_W) / pxB;
+        const existingIdx = tr.notes.findIndex(n => noteToMidi(n[0]) === midi && beatRaw >= n[1] && beatRaw <= n[1] + n[2]);
+        if (existingIdx >= 0) {
+          tr.notes.splice(existingIdx, 1);
+          renderHeaderMeta();
+          renderTrackHeaders();
+          drawAllCanvases();
+        }
+      }
+    }
+  }
+  prResizingNote = null;
+  prDidResize = false;
+}
+
+prCanvasEl.addEventListener("mousedown", (e) => prHandlePointerDown(e.clientX, e.clientY));
+window.addEventListener("mousemove", (e) => { if (prResizingNote) prHandlePointerMove(e.clientX); });
+window.addEventListener("mouseup", (e) => { if (prLongPressTimer || prResizingNote) prHandlePointerUp(e.clientX, e.clientY); });
+
+// Touch support: 1-finger tap/long-press resize, 2-finger pinch zoom (Horizontal vs Vertical)
+prCanvasEl.addEventListener("touchstart", (e) => {
+  if (e.touches.length === 2) {
+    if (prLongPressTimer) { clearTimeout(prLongPressTimer); prLongPressTimer = null; }
+    prResizingNote = null;
+    const t0 = e.touches[0], t1 = e.touches[1];
+    prPinchState = {
+      dx: Math.abs(t1.clientX - t0.clientX),
+      dy: Math.abs(t1.clientY - t0.clientY),
+      startZoomX: state.zoomPxPerBeat,
+      startRowH: PR_ROW_H
+    };
+    e.preventDefault();
+  } else if (e.touches.length === 1) {
+    prPinchState = null;
+    prHandlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
+  }
+}, { passive: false });
+
+prCanvasEl.addEventListener("touchmove", (e) => {
+  if (e.touches.length === 2 && prPinchState) {
+    e.preventDefault();
+    const t0 = e.touches[0], t1 = e.touches[1];
+    const curDx = Math.abs(t1.clientX - t0.clientX);
+    const curDy = Math.abs(t1.clientY - t0.clientY);
+    const deltaX = curDx - prPinchState.dx;
+    const deltaY = curDy - prPinchState.dy;
+    if (Math.abs(deltaX) >= Math.abs(deltaY)) {
+      // Horizontal pinch -> zoom timeline column width
+      state.zoomPxPerBeat = Math.max(32, Math.min(180, prPinchState.startZoomX + deltaX * 0.45));
+      drawAllCanvases();
+    } else {
+      // Vertical pinch -> zoom piano row height
+      setPrRowH(Math.round(prPinchState.startRowH + deltaY * 0.15));
+    }
+  } else if (e.touches.length === 1 && prResizingNote) {
+    e.preventDefault();
+    prHandlePointerMove(e.touches[0].clientX);
+  }
+}, { passive: false });
+
+prCanvasEl.addEventListener("touchend", (e) => {
+  if (e.touches.length < 2) prPinchState = null;
+  if (e.touches.length === 0) {
+    const t = e.changedTouches[0];
+    prHandlePointerUp(t ? t.clientX : null, t ? t.clientY : null);
+  }
 });
 
 // Score JSON modal
@@ -2608,15 +3322,25 @@ window.DAW.loadFromLibrary = (id) => {
   if (found) window.DAW.loadScore(found.score);
 };
 
-// Piano Roll Vertical Row Height Rocker
+// Piano Roll Zoom: Desktop shows H & V rockers; Mobile/Touch uses 2-finger pinch zoom
+const isMobileTouch = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window && navigator.maxTouchPoints > 0);
+const desktopZoomEl = document.getElementById("pr-desktop-zoom");
+if (desktopZoomEl && !isMobileTouch) {
+  desktopZoomEl.classList.remove("hidden");
+  desktopZoomEl.classList.add("flex");
+}
 function setPrRowH(val) {
-  PR_ROW_H = Math.max(12, Math.min(40, val));
-  const rd = document.getElementById("pr-row-readout");
-  if (rd) rd.textContent = PR_ROW_H + "px";
+  PR_ROW_H = Math.max(12, Math.min(44, val));
   drawPianoRoll();
+}
+function setPrZoomX(val) {
+  state.zoomPxPerBeat = Math.max(32, Math.min(180, val));
+  drawAllCanvases();
 }
 document.getElementById("btn-pr-zoom-in").addEventListener("click", () => setPrRowH(PR_ROW_H + 4));
 document.getElementById("btn-pr-zoom-out").addEventListener("click", () => setPrRowH(PR_ROW_H - 4));
+document.getElementById("btn-pr-hzoom-in").addEventListener("click", () => setPrZoomX(state.zoomPxPerBeat + 16));
+document.getElementById("btn-pr-hzoom-out").addEventListener("click", () => setPrZoomX(state.zoomPxPerBeat - 16));
 
 // Init
 renderHeaderMeta();
