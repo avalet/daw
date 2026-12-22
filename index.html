@@ -7,15 +7,15 @@
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      --background: #000000;
-      --card: #1c1c1e;
-      --border: #2c2c2e;
-      --foreground: #f5f5f7;
-      --muted-foreground: #98989d;
-      --primary: #0a84ff;
+      --background: #f2f2f7;
+      --card: #ffffff;
+      --border: #d1d1d6;
+      --foreground: #1d1d1f;
+      --muted-foreground: #6e6e73;
+      --primary: #007aff;
       --primary-foreground: #ffffff;
-      --warning: #ffd60a;
-      --error: #ff453a;
+      --warning: #ff9500;
+      --error: #ff3b30;
     }
     * { box-sizing: border-box; }
     body {
@@ -23,21 +23,21 @@
       -webkit-font-smoothing: antialiased;
     }
     .ios-glass {
-      background: color-mix(in srgb, var(--card) 74%, transparent);
-      backdrop-filter: blur(28px) saturate(185%);
-      -webkit-backdrop-filter: blur(28px) saturate(185%);
-      border: 1px solid color-mix(in srgb, var(--border) 80%, rgba(255, 255, 255, 0.22));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.18);
+      background: color-mix(in srgb, var(--card) 78%, transparent);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid color-mix(in srgb, var(--border) 65%, rgba(255, 255, 255, 0.85));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 10px 30px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
     }
     .ios-pill {
-      background: color-mix(in srgb, var(--background) 62%, transparent);
+      background: color-mix(in srgb, var(--foreground) 6%, transparent);
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid color-mix(in srgb, var(--border) 75%, rgba(255, 255, 255, 0.18));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, rgba(255, 255, 255, 0.6));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
     }
     .ios-btn {
-      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
     }
     .ios-btn:active { transform: scale(0.96); }
     input[type="range"] {
@@ -45,26 +45,26 @@
       appearance: none;
       height: 4px;
       border-radius: 9999px;
-      background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+      background: color-mix(in srgb, var(--foreground) 14%, transparent);
       accent-color: var(--primary);
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 9999px;
       background: #ffffff;
-      border: 0.5px solid rgba(0, 0, 0, 0.15);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      border: 0.5px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 0.5px 1px rgba(0, 0, 0, 0.12);
       cursor: pointer;
     }
     .daw-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
     .daw-scroll::-webkit-scrollbar-track { background: transparent; }
-    .daw-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted-foreground) 35%, transparent); border-radius: 9999px; }
+    .daw-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--foreground) 18%, transparent); border-radius: 9999px; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-2 sm:p-3 min-h-screen flex flex-col gap-2.5" style="background-image: radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 42%), radial-gradient(circle at 88% 90%, rgba(167, 139, 250, 0.12), transparent 42%);">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-2.5 sm:p-4 min-h-screen flex flex-col gap-3" style="background-image: radial-gradient(circle at 10% 6%, rgba(0, 122, 255, 0.10), transparent 40%), radial-gradient(circle at 88% 12%, rgba(175, 82, 222, 0.08), transparent 38%), radial-gradient(circle at 80% 92%, rgba(52, 199, 89, 0.07), transparent 42%);">
 
   <!-- Floating iOS 26 Liquid Glass Top Bar -->
   <header class="ios-glass rounded-[22px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sticky top-2 z-20">
@@ -2067,7 +2067,7 @@ function setView(v) {
   });
   document.querySelectorAll(".view-tab").forEach(btn => {
     const active = btn.dataset.view === v;
-    btn.className = `view-tab px-2.5 py-1 rounded-md font-medium cursor-pointer transition ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
+    btn.className = `view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer ${active ? "bg-[var(--card)] text-[var(--foreground)] shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`;
   });
   if (v === "pianoroll") {
     syncPianoRollSelectors();
