@@ -7,113 +7,151 @@
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      --background: #0b1120;
-      --card: #111827;
-      --border: #1f2937;
-      --foreground: #f8fafc;
-      --muted-foreground: #94a3b8;
-      --primary: #3b82f6;
+      --background: #000000;
+      --card: #1c1c1e;
+      --border: #2c2c2e;
+      --foreground: #f5f5f7;
+      --muted-foreground: #98989d;
+      --primary: #0a84ff;
       --primary-foreground: #ffffff;
-      --warning: #f59e0b;
-      --error: #ef4444;
+      --warning: #ffd60a;
+      --error: #ff453a;
     }
     * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ios-glass {
+      background: color-mix(in srgb, var(--card) 74%, transparent);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid color-mix(in srgb, var(--border) 80%, rgba(255, 255, 255, 0.22));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .ios-pill {
+      background: color-mix(in srgb, var(--background) 62%, transparent);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid color-mix(in srgb, var(--border) 75%, rgba(255, 255, 255, 0.18));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .ios-btn {
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .ios-btn:active { transform: scale(0.96); }
     input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
       accent-color: var(--primary);
     }
-    .daw-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 0.5px solid rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+    .daw-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
     .daw-scroll::-webkit-scrollbar-track { background: transparent; }
-    .daw-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .daw-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted-foreground) 35%, transparent); border-radius: 9999px; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen flex flex-col">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-2 sm:p-3 min-h-screen flex flex-col gap-2.5" style="background-image: radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 42%), radial-gradient(circle at 88% 90%, rgba(167, 139, 250, 0.12), transparent 42%);">
 
-  <!-- Top Transport & Header Bar -->
-  <header class="bg-[var(--card)] border-b border-[var(--border)] px-3 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-20">
+  <!-- Floating iOS 26 Liquid Glass Top Bar -->
+  <header class="ios-glass rounded-[22px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sticky top-2 z-20">
     <div class="flex items-center gap-3 min-w-0">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs shrink-0">S</span>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-[11px] bg-gradient-to-br from-[#0A84FF] to-[#5E5CE6] text-white font-semibold text-sm shrink-0 shadow-md" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 12px rgba(10,132,255,0.35);">S</span>
         <div class="min-w-0">
-          <div id="project-title" class="text-sm font-semibold truncate">Overture in D Minor — Dawn over the Spire</div>
-          <div id="project-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">Agent-Controlled Orchestral DAW · 12 Sections</div>
+          <div id="project-title" class="text-sm font-semibold tracking-tight truncate">The Grid — Neon Overture (TRON Style)</div>
+          <div id="project-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">Symphonia · Liquid Glass Studio</div>
         </div>
       </div>
     </div>
 
-    <!-- Transport Controls -->
+    <!-- Transport Capsule -->
     <div class="flex flex-wrap items-center gap-2">
-      <div class="flex items-center bg-[var(--background)] border border-[var(--border)] rounded-lg p-1 gap-1">
-        <button id="btn-play" class="px-3 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer flex items-center gap-1.5" title="Play / Pause (Space)">
+      <div class="ios-pill rounded-full p-1 flex items-center gap-1">
+        <button id="btn-play" class="ios-btn px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-95 cursor-pointer flex items-center gap-1.5 shadow-sm" title="Play / Pause (Space)">
           <span id="play-icon">▶</span> <span id="play-label">Play</span>
         </button>
-        <button id="btn-stop" class="px-2.5 py-1 rounded-md hover:bg-[var(--card)] text-xs font-medium transition cursor-pointer" title="Stop">■</button>
-        <button id="btn-loop" class="px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer border border-transparent" title="Toggle Loop">↻ Loop</button>
+        <button id="btn-stop" class="ios-btn w-7 h-7 rounded-full hover:bg-[var(--card)] text-xs font-medium cursor-pointer flex items-center justify-center" title="Stop">■</button>
+        <button id="btn-loop" class="ios-btn px-3 py-1 rounded-full text-xs font-medium cursor-pointer border border-transparent" title="Toggle Loop">↻ Loop</button>
       </div>
 
-      <!-- Position Readout -->
-      <div class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1 font-mono text-xs tabular-nums flex items-center gap-2">
+      <!-- Position & Tempo Pill -->
+      <div class="ios-pill rounded-full px-3.5 py-1.5 font-mono text-xs tabular-nums flex items-center gap-2">
         <span id="time-display" class="font-semibold">01:1:00</span>
-        <span class="text-[var(--muted-foreground)]">|</span>
+        <span class="opacity-30">|</span>
         <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
           BPM
-          <input id="bpm-input" type="number" min="30" max="240" value="92" class="w-12 bg-transparent text-[var(--foreground)] font-mono font-semibold text-xs focus:outline-none text-right" />
+          <input id="bpm-input" type="number" min="30" max="240" value="118" class="w-11 bg-transparent text-[var(--foreground)] font-mono font-semibold text-xs focus:outline-none text-right" />
         </label>
-        <span class="text-[var(--muted-foreground)]">|</span>
+        <span class="opacity-30">|</span>
         <span id="timesig-display" class="text-[var(--muted-foreground)]">4/4</span>
       </div>
 
-      <!-- Reverb & Master -->
-      <div class="hidden md:flex items-center gap-3 bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-1 text-xs">
-        <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+      <!-- Hall & Master Sliders -->
+      <div class="hidden xl:flex items-center gap-3 ios-pill rounded-full px-3.5 py-1.5 text-xs">
+        <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
           Hall
-          <input id="reverb-slider" type="range" min="0" max="100" value="42" class="w-16" />
+          <input id="reverb-slider" type="range" min="0" max="100" value="44" class="w-16" />
         </label>
-        <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+        <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
           Master
-          <input id="master-slider" type="range" min="0" max="100" value="85" class="w-16" />
+          <input id="master-slider" type="range" min="0" max="100" value="86" class="w-16" />
         </label>
       </div>
     </div>
 
-    <!-- View Tabs & Export -->
+    <!-- iOS Segmented Control & Pill Actions -->
     <div class="flex flex-wrap items-center gap-1.5">
-      <div class="flex items-center bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5 text-xs">
-        <button data-view="arrangement" class="view-tab px-2.5 py-1 rounded-md font-medium cursor-pointer transition">Arrangement</button>
-        <button data-view="pianoroll" class="view-tab px-2.5 py-1 rounded-md font-medium cursor-pointer transition">Piano Roll</button>
-        <button data-view="mixer" class="view-tab px-2.5 py-1 rounded-md font-medium cursor-pointer transition">Mixer</button>
+      <div class="ios-pill rounded-full p-1 flex items-center text-xs">
+        <button data-view="arrangement" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Arrangement</button>
+        <button data-view="pianoroll" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Piano Roll</button>
+        <button data-view="mixer" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Mixer</button>
       </div>
-      <button id="btn-library" class="px-2.5 py-1.5 rounded-lg bg-[var(--primary)]/15 border border-[var(--primary)]/40 text-[var(--foreground)] hover:border-[var(--primary)] text-xs font-semibold cursor-pointer transition">Library (<span id="lib-count">2</span>)</button>
-      <button id="btn-json" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition">Score JSON</button>
-      <button id="btn-midi" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition">Export MIDI</button>
-      <button id="btn-wav" class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs font-medium cursor-pointer transition">Render WAV</button>
+      <button id="btn-library" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-[var(--primary)] font-semibold text-xs cursor-pointer hover:border-[var(--primary)]">Library (<span id="lib-count">2</span>)</button>
+      <button id="btn-json" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Score</button>
+      <button id="btn-midi" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">MIDI</button>
+      <button id="btn-wav" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">WAV</button>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="flex-1 flex flex-col min-h-0 overflow-hidden">
+  <!-- Main Liquid Glass Workspace -->
+  <main class="flex-1 flex flex-col min-h-0 overflow-hidden ios-glass rounded-[24px]">
 
     <!-- ARRANGEMENT VIEW -->
     <section id="view-arrangement" class="flex-1 flex flex-col min-h-0">
-      <div class="px-3 py-1.5 bg-[var(--card)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div class="px-4 py-2 border-b border-[var(--border)]/60 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
         <div class="flex items-center gap-3">
-          <span>Click a track to inspect in Piano Roll · Click timeline to seek</span>
-          <span id="section-readout" class="font-medium text-[var(--foreground)]"></span>
+          <span>Tap a track for Piano Roll · Tap timeline to seek</span>
+          <span id="section-readout" class="px-2.5 py-0.5 rounded-full ios-pill font-medium text-[var(--foreground)]"></span>
         </div>
         <div class="flex items-center gap-2">
-          <label class="flex items-center gap-1.5">
+          <label class="flex items-center gap-2">
             Zoom
-            <input id="zoom-slider" type="range" min="40" max="160" value="80" class="w-20" />
+            <input id="zoom-slider" type="range" min="40" max="160" value="80" class="w-24" />
           </label>
         </div>
       </div>
 
       <div class="flex-1 flex min-h-0 overflow-hidden">
         <!-- Track Headers -->
-        <div id="track-headers" class="w-56 sm:w-64 shrink-0 border-r border-[var(--border)] bg-[var(--card)] overflow-y-auto daw-scroll">
+        <div id="track-headers" class="w-56 sm:w-64 shrink-0 border-r border-[var(--border)]/60 bg-[var(--card)]/50 overflow-y-auto daw-scroll">
           <!-- Populated dynamically -->
         </div>
         <!-- Timeline Canvas -->
-        <div id="timeline-scroll" class="flex-1 overflow-auto daw-scroll bg-[var(--background)] relative">
+        <div id="timeline-scroll" class="flex-1 overflow-auto daw-scroll bg-[var(--background)]/70 relative">
           <canvas id="timeline-canvas" class="block cursor-crosshair"></canvas>
         </div>
       </div>
@@ -121,15 +159,15 @@
 
     <!-- PIANO ROLL VIEW -->
     <section id="view-pianoroll" class="hidden flex-1 flex flex-col min-h-0">
-      <div class="px-3 py-2 bg-[var(--card)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
+      <div class="px-4 py-2.5 border-b border-[var(--border)]/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2.5">
           <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
             Track
-            <select id="pr-track-select" class="bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] rounded-md px-2 py-1 text-xs"></select>
+            <select id="pr-track-select" class="ios-pill text-[var(--foreground)] rounded-full px-3 py-1 text-xs focus:outline-none"></select>
           </label>
           <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
             Articulation
-            <select id="pr-articulation-select" class="bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] rounded-md px-2 py-1 text-xs">
+            <select id="pr-articulation-select" class="ios-pill text-[var(--foreground)] rounded-full px-3 py-1 text-xs focus:outline-none">
               <option value="arco">Arco / Sustain</option>
               <option value="staccato">Staccato</option>
               <option value="pizzicato">Pizzicato</option>
@@ -137,19 +175,19 @@
               <option value="marcato">Marcato / Brass Swell</option>
             </select>
           </label>
-          <span class="text-[var(--muted-foreground)] hidden sm:inline">Click grid to add/remove note · Drag playhead on ruler</span>
+          <span class="text-[var(--muted-foreground)] hidden sm:inline">Tap grid to add/remove note</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-audition-track" class="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-xs cursor-pointer">Solo &amp; Play</button>
+          <button id="btn-audition-track" class="ios-btn ios-pill px-3.5 py-1 rounded-full hover:border-[var(--primary)] text-xs font-medium cursor-pointer">Solo &amp; Play</button>
         </div>
       </div>
-      <div id="pr-scroll" class="flex-1 overflow-auto daw-scroll bg-[var(--background)] relative">
+      <div id="pr-scroll" class="flex-1 overflow-auto daw-scroll bg-[var(--background)]/70 relative">
         <canvas id="pr-canvas" class="block cursor-crosshair"></canvas>
       </div>
     </section>
 
     <!-- MIXER VIEW -->
-    <section id="view-mixer" class="hidden flex-1 overflow-x-auto overflow-y-auto daw-scroll p-4 bg-[var(--background)]">
+    <section id="view-mixer" class="hidden flex-1 overflow-x-auto overflow-y-auto daw-scroll p-4 bg-[var(--background)]/40">
       <div id="mixer-strips" class="flex gap-3 min-w-max items-stretch">
         <!-- Populated dynamically -->
       </div>
@@ -157,55 +195,53 @@
 
   </main>
 
-  <!-- Status Footer -->
-  <footer class="bg-[var(--card)] border-t border-[var(--border)] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-    <div id="status-text">Ready · Ask Antigravity to compose, re-orchestrate, or modify any section.</div>
+  <!-- Floating Glass Status Bar -->
+  <footer class="ios-glass rounded-full px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+    <div id="status-text" class="truncate">Ready · Ask Antigravity to compose, re-orchestrate, or modify any section.</div>
     <div class="flex items-center gap-3 font-mono">
       <span id="note-count">0 notes</span>
-      <span>Web Audio Synth + Concert Hall IR</span>
+      <span class="hidden sm:inline">Web Audio Synth + Concert Hall IR</span>
     </div>
   </footer>
 
-  <!-- Score JSON Modal -->
-  <div id="json-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl w-full max-w-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+  <!-- Score JSON Sheet Modal -->
+  <div id="json-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="ios-glass rounded-[28px] w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border)]/60 flex items-center justify-between">
         <div>
-          <h2 class="text-sm font-semibold">Score JSON &amp; Agent Control Protocol</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Edit or paste a score JSON to update the DAW live, or ask Antigravity to compose directly.</p>
+          <h2 class="text-sm font-semibold tracking-tight">Score JSON &amp; Agent Control</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Edit or paste a score JSON to update the DAW live.</p>
         </div>
-        <button id="btn-close-json" class="px-2 py-1 rounded-md hover:bg-[var(--background)] text-xs cursor-pointer">✕</button>
+        <button id="btn-close-json" class="ios-btn ios-pill w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer">✕</button>
       </div>
-      <div class="p-4 flex-1 flex flex-col min-h-0 gap-3">
-        <textarea id="json-editor" class="w-full flex-1 min-h-[300px] bg-[var(--background)] border border-[var(--border)] rounded-lg p-3 font-mono text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] resize-none"></textarea>
+      <div class="p-5 flex-1 flex flex-col min-h-0 gap-3">
+        <textarea id="json-editor" class="w-full flex-1 min-h-[300px] bg-[var(--background)]/80 border border-[var(--border)]/70 rounded-2xl p-3.5 font-mono text-xs text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)] resize-none"></textarea>
         <div id="json-error" class="hidden text-xs text-[var(--error)]"></div>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <button id="btn-copy-json" class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Copy JSON</button>
-            <button id="btn-download-json" class="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Download .json</button>
+            <button id="btn-copy-json" class="ios-btn ios-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Copy JSON</button>
+            <button id="btn-download-json" class="ios-btn ios-pill px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Download .json</button>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="btn-apply-json" class="px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">Apply Score</button>
-          </div>
+          <button id="btn-apply-json" class="ios-btn px-4 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-95 shadow-sm">Apply Score</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Score Library Modal -->
-  <div id="library-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+  <!-- Composition Library Sheet Modal -->
+  <div id="library-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="ios-glass rounded-[28px] w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border)]/60 flex items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-semibold">Composition Library</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">Every piece Antigravity composes for you is saved here — plus your own saved edits.</p>
+          <h2 class="text-sm font-semibold tracking-tight">Composition Library</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Every piece Antigravity composes for you — plus your saved edits.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-save-to-lib" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">+ Save Current</button>
-          <button id="btn-close-library" class="px-2 py-1 rounded-md hover:bg-[var(--background)] text-xs cursor-pointer">✕</button>
+          <button id="btn-save-to-lib" class="ios-btn px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-95 shadow-sm">+ Save Current</button>
+          <button id="btn-close-library" class="ios-btn ios-pill w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer">✕</button>
         </div>
       </div>
-      <div id="library-list" class="p-4 flex-1 overflow-y-auto daw-scroll space-y-2.5">
+      <div id="library-list" class="p-5 flex-1 overflow-y-auto daw-scroll space-y-2.5">
         <!-- Populated dynamically -->
       </div>
     </div>
