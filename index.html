@@ -7,9 +7,9 @@
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      --background: #f2f2f7;
+      --background: #ffffff;
       --card: #ffffff;
-      --border: #d1d1d6;
+      --border: #e5e5ea;
       --foreground: #1d1d1f;
       --muted-foreground: #6e6e73;
       --primary: #007aff;
@@ -21,59 +21,94 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
+      background-color: #ffffff;
+      color: #1d1d1f;
     }
     .ios-glass {
-      background: color-mix(in srgb, var(--card) 78%, transparent);
-      backdrop-filter: blur(32px) saturate(200%);
-      -webkit-backdrop-filter: blur(32px) saturate(200%);
-      border: 1px solid color-mix(in srgb, var(--border) 65%, rgba(255, 255, 255, 0.85));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 10px 30px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(250, 250, 253, 0.76) 100%);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.03),
+        0 12px 32px rgba(0, 0, 0, 0.06),
+        0 1px 3px rgba(0, 0, 0, 0.05);
     }
     .ios-pill {
-      background: color-mix(in srgb, var(--foreground) 6%, transparent);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid color-mix(in srgb, var(--border) 70%, rgba(255, 255, 255, 0.6));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(242, 242, 247, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .ios-glass-btn {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 245, 249, 0.84) 100%);
+      backdrop-filter: blur(20px) saturate(190%);
+      -webkit-backdrop-filter: blur(20px) saturate(190%);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 2px 6px rgba(0, 0, 0, 0.05),
+        0 1px 1px rgba(0, 0, 0, 0.03);
+      color: #1d1d1f;
+    }
+    .ios-glass-btn:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(248, 249, 252, 0.96) 100%);
+      border-color: rgba(0, 122, 255, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 4px 12px rgba(0, 122, 255, 0.10);
     }
     .ios-btn {
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
     }
-    .ios-btn:active { transform: scale(0.96); }
+    .ios-btn:active { transform: scale(0.95); }
+    .ios-primary-btn {
+      background: linear-gradient(180deg, #1a8cff 0%, #007aff 100%);
+      color: #ffffff;
+      border: 1px solid rgba(0, 102, 224, 0.35);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 3px 10px rgba(0, 122, 255, 0.28);
+    }
+    .ios-primary-btn:hover { filter: brightness(1.04); }
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       height: 4px;
       border-radius: 9999px;
-      background: color-mix(in srgb, var(--foreground) 14%, transparent);
-      accent-color: var(--primary);
+      background: rgba(0, 0, 0, 0.10);
+      accent-color: #007aff;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       border-radius: 9999px;
       background: #ffffff;
       border: 0.5px solid rgba(0, 0, 0, 0.12);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 0.5px 1px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18), 0 0.5px 1px rgba(0, 0, 0, 0.10);
       cursor: pointer;
     }
     .daw-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
     .daw-scroll::-webkit-scrollbar-track { background: transparent; }
-    .daw-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--foreground) 18%, transparent); border-radius: 9999px; }
+    .daw-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.16); border-radius: 9999px; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-2.5 sm:p-4 min-h-screen flex flex-col gap-3" style="background-image: radial-gradient(circle at 10% 6%, rgba(0, 122, 255, 0.10), transparent 40%), radial-gradient(circle at 88% 12%, rgba(175, 82, 222, 0.08), transparent 38%), radial-gradient(circle at 80% 92%, rgba(52, 199, 89, 0.07), transparent 42%);">
+<body class="bg-white text-[#1d1d1f] antialiased m-0 p-2.5 sm:p-4 min-h-screen flex flex-col gap-3" style="background-image: radial-gradient(circle at 8% 4%, rgba(0, 122, 255, 0.08), transparent 36%), radial-gradient(circle at 92% 8%, rgba(175, 82, 222, 0.07), transparent 34%), radial-gradient(circle at 50% 96%, rgba(52, 199, 89, 0.06), transparent 40%);">
 
-  <!-- Floating iOS 26 Liquid Glass Top Bar -->
-  <header class="ios-glass rounded-[22px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sticky top-2 z-20">
+  <!-- Floating 2027 Apple iOS Liquid Glass Top Bar -->
+  <header class="ios-glass rounded-[24px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sticky top-2 z-20">
     <div class="flex items-center gap-3 min-w-0">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="inline-flex items-center justify-center w-9 h-9 rounded-[11px] bg-gradient-to-br from-[#0A84FF] to-[#5E5CE6] text-white font-semibold text-sm shrink-0 shadow-md" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 12px rgba(10,132,255,0.35);">S</span>
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-[12px] bg-gradient-to-br from-[#0A84FF] via-[#007AFF] to-[#5E5CE6] text-white font-semibold text-sm shrink-0" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 12px rgba(0,122,255,0.28);">S</span>
         <div class="min-w-0">
-          <div id="project-title" class="text-sm font-semibold tracking-tight truncate">The Grid — Neon Overture (TRON Style)</div>
-          <div id="project-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">Symphonia · Liquid Glass Studio</div>
+          <div id="project-title" class="text-sm font-semibold tracking-tight text-[#1d1d1f] truncate">The Grid — Neon Overture (TRON Style)</div>
+          <div id="project-subtitle" class="text-xs text-[#6e6e73] truncate">Symphonia · iOS 27 Studio</div>
         </div>
       </div>
     </div>
@@ -81,70 +116,63 @@
     <!-- Transport Capsule -->
     <div class="flex flex-wrap items-center gap-2">
       <div class="ios-pill rounded-full p-1 flex items-center gap-1">
-        <button id="btn-play" class="ios-btn px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-95 cursor-pointer flex items-center gap-1.5 shadow-sm" title="Play / Pause (Space)">
+        <button id="btn-play" class="ios-btn ios-primary-btn px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer flex items-center gap-1.5" title="Play / Pause (Space)">
           <span id="play-icon">▶</span> <span id="play-label">Play</span>
         </button>
-        <button id="btn-stop" class="ios-btn w-7 h-7 rounded-full hover:bg-[var(--card)] text-xs font-medium cursor-pointer flex items-center justify-center" title="Stop">■</button>
-        <button id="btn-loop" class="ios-btn px-3 py-1 rounded-full text-xs font-medium cursor-pointer border border-transparent" title="Toggle Loop">↻ Loop</button>
+        <button id="btn-stop" class="ios-btn ios-glass-btn w-7 h-7 rounded-full text-xs font-medium cursor-pointer flex items-center justify-center" title="Stop">■</button>
+        <button id="btn-loop" class="ios-btn ios-glass-btn px-3 py-1 rounded-full text-xs font-medium cursor-pointer" title="Toggle Loop">↻ Loop</button>
       </div>
 
       <!-- Position & Tempo Pill -->
-      <div class="ios-pill rounded-full px-3.5 py-1.5 font-mono text-xs tabular-nums flex items-center gap-2">
+      <div class="ios-pill rounded-full px-3.5 py-1.5 font-mono text-xs tabular-nums flex items-center gap-2 text-[#1d1d1f]">
         <span id="time-display" class="font-semibold">01:1:00</span>
-        <span class="opacity-30">|</span>
-        <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
+        <span class="opacity-25">|</span>
+        <label class="flex items-center gap-1 text-[#6e6e73]">
           BPM
-          <input id="bpm-input" type="number" min="30" max="240" value="118" class="w-11 bg-transparent text-[var(--foreground)] font-mono font-semibold text-xs focus:outline-none text-right" />
+          <input id="bpm-input" type="number" min="30" max="240" value="118" class="w-11 bg-transparent text-[#1d1d1f] font-mono font-semibold text-xs focus:outline-none text-right" />
         </label>
-        <span class="opacity-30">|</span>
-        <span id="timesig-display" class="text-[var(--muted-foreground)]">4/4</span>
+        <span class="opacity-25">|</span>
+        <span id="timesig-display" class="text-[#6e6e73]">4/4</span>
       </div>
 
       <!-- Hall & Master Sliders -->
       <div class="hidden xl:flex items-center gap-3 ios-pill rounded-full px-3.5 py-1.5 text-xs">
-        <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+        <label class="flex items-center gap-2 text-[#6e6e73]">
           Hall
           <input id="reverb-slider" type="range" min="0" max="100" value="44" class="w-16" />
         </label>
-        <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+        <label class="flex items-center gap-2 text-[#6e6e73]">
           Master
           <input id="master-slider" type="range" min="0" max="100" value="86" class="w-16" />
         </label>
       </div>
     </div>
 
-    <!-- iOS Segmented Control & Pill Actions -->
+    <!-- iOS Segmented Control & Glass Pill Actions -->
     <div class="flex flex-wrap items-center gap-1.5">
       <div class="ios-pill rounded-full p-1 flex items-center text-xs">
         <button data-view="arrangement" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Arrangement</button>
         <button data-view="pianoroll" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Piano Roll</button>
         <button data-view="mixer" class="view-tab ios-btn px-3 py-1 rounded-full font-medium cursor-pointer">Mixer</button>
       </div>
-      <button id="btn-sound-mode" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-[var(--success)] font-semibold text-xs cursor-pointer hover:border-[var(--success)]" title="Switch between Real Recorded Acoustic Samples and Built-in Web Audio Synth">🎻 Real Samples</button>
-      <select id="soundfont-bank-select" class="ios-pill text-[var(--foreground)] rounded-full px-2.5 py-1.5 text-xs font-medium cursor-pointer focus:outline-none" title="Public Free SoundFont Library">
-        <option value="MusyngKite">MusyngKite (Orchestral)</option>
-        <option value="FluidR3_GM">FluidR3 GM (Studio)</option>
-        <option value="FatBoy">FatBoy (Cinematic)</option>
-      </select>
-      <button id="btn-library" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-[var(--primary)] font-semibold text-xs cursor-pointer hover:border-[var(--primary)]">Library (<span id="lib-count">2</span>)</button>
-      <button id="btn-json" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">Score</button>
-      <button id="btn-midi" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">MIDI</button>
-      <button id="btn-wav" class="ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]">WAV</button>
+      <button id="btn-library" class="ios-btn ios-glass-btn px-3.5 py-1.5 rounded-full text-[#007aff] font-semibold text-xs cursor-pointer">Library (<span id="lib-count">3</span>)</button>
+      <button id="btn-json" class="ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer">Score</button>
+      <button id="btn-midi" class="ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer">MIDI</button>
+      <button id="btn-wav" class="ios-btn ios-glass-btn px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer">WAV</button>
     </div>
   </header>
 
   <!-- Main Liquid Glass Workspace -->
-  <main class="flex-1 flex flex-col min-h-0 overflow-hidden ios-glass rounded-[24px]">
+  <main class="flex-1 flex flex-col min-h-0 overflow-hidden ios-glass rounded-[26px]">
 
     <!-- ARRANGEMENT VIEW -->
     <section id="view-arrangement" class="flex-1 flex flex-col min-h-0">
-      <div class="px-4 py-2 border-b border-[var(--border)]/60 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div class="px-4 py-2 border-b border-black/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e73]">
         <div class="flex items-center gap-3">
           <span>Tap a track for Piano Roll · Tap timeline to seek</span>
-          <span id="section-readout" class="px-2.5 py-0.5 rounded-full ios-pill font-medium text-[var(--foreground)]"></span>
+          <span id="section-readout" class="px-2.5 py-0.5 rounded-full ios-pill font-medium text-[#1d1d1f]"></span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-add-track" class="ios-btn ios-pill px-3 py-1 rounded-full text-[var(--primary)] font-semibold text-xs cursor-pointer hover:border-[var(--primary)]" title="Add a new track with any public library instrument">+ Add Track</button>
           <label class="flex items-center gap-2">
             Zoom
             <input id="zoom-slider" type="range" min="40" max="160" value="80" class="w-24" />
@@ -154,11 +182,11 @@
 
       <div class="flex-1 flex min-h-0 overflow-hidden">
         <!-- Track Headers -->
-        <div id="track-headers" class="w-56 sm:w-64 shrink-0 border-r border-[var(--border)]/60 bg-[var(--card)]/50 overflow-y-auto daw-scroll">
+        <div id="track-headers" class="w-56 sm:w-64 shrink-0 border-r border-black/[0.06] bg-white/60 overflow-y-auto daw-scroll">
           <!-- Populated dynamically -->
         </div>
         <!-- Timeline Canvas -->
-        <div id="timeline-scroll" class="flex-1 overflow-auto daw-scroll bg-[var(--background)]/70 relative">
+        <div id="timeline-scroll" class="flex-1 overflow-auto daw-scroll bg-white/80 relative">
           <canvas id="timeline-canvas" class="block cursor-crosshair"></canvas>
         </div>
       </div>
@@ -166,19 +194,15 @@
 
     <!-- PIANO ROLL VIEW -->
     <section id="view-pianoroll" class="hidden flex-1 flex flex-col min-h-0">
-      <div class="px-4 py-2.5 border-b border-[var(--border)]/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="px-4 py-2.5 border-b border-black/[0.06] flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2.5">
-          <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+          <label class="flex items-center gap-1.5 text-[#6e6e73]">
             Track
-            <select id="pr-track-select" class="ios-pill text-[var(--foreground)] rounded-full px-3 py-1 text-xs focus:outline-none"></select>
+            <select id="pr-track-select" class="ios-glass-btn rounded-full px-3 py-1 text-xs focus:outline-none"></select>
           </label>
-          <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
-            Instrument
-            <select id="pr-instrument-select" class="ios-pill text-[var(--foreground)] rounded-full px-3 py-1 text-xs focus:outline-none max-w-[200px]"></select>
-          </label>
-          <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+          <label class="flex items-center gap-1.5 text-[#6e6e73]">
             Articulation
-            <select id="pr-articulation-select" class="ios-pill text-[var(--foreground)] rounded-full px-3 py-1 text-xs focus:outline-none">
+            <select id="pr-articulation-select" class="ios-glass-btn rounded-full px-3 py-1 text-xs focus:outline-none">
               <option value="arco">Arco / Sustain</option>
               <option value="staccato">Staccato</option>
               <option value="pizzicato">Pizzicato</option>
@@ -186,13 +210,19 @@
               <option value="marcato">Marcato / Brass Swell</option>
             </select>
           </label>
-          <span class="text-[var(--muted-foreground)] hidden sm:inline">Tap grid to add/remove note</span>
+          <!-- iOS Vertical Key Height Zoom Rocker -->
+          <div class="ios-pill rounded-full p-0.5 flex items-center gap-0.5" title="Zoom Piano Key Row Height">
+            <button id="btn-pr-zoom-out" class="ios-btn ios-glass-btn w-7 h-6 rounded-full text-sm font-semibold leading-none flex items-center justify-center cursor-pointer" title="Smaller Piano Rows">−</button>
+            <span id="pr-row-readout" class="px-2 font-mono text-[11px] font-medium text-[#1d1d1f] tabular-nums">18px</span>
+            <button id="btn-pr-zoom-in" class="ios-btn ios-glass-btn w-7 h-6 rounded-full text-sm font-semibold leading-none flex items-center justify-center cursor-pointer" title="Bigger Piano Rows">+</button>
+          </div>
+          <span class="text-[#6e6e73] hidden md:inline">Tap grid to add/remove note</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-audition-track" class="ios-btn ios-pill px-3.5 py-1 rounded-full hover:border-[var(--primary)] text-xs font-medium cursor-pointer">Solo &amp; Play</button>
+          <button id="btn-audition-track" class="ios-btn ios-glass-btn px-3.5 py-1 rounded-full text-xs font-medium cursor-pointer">Solo &amp; Play</button>
         </div>
       </div>
-      <div id="pr-scroll" class="flex-1 overflow-auto daw-scroll bg-[var(--background)]/70 relative">
+      <div id="pr-scroll" class="flex-1 overflow-auto daw-scroll bg-white/85 relative">
         <canvas id="pr-canvas" class="block cursor-crosshair"></canvas>
       </div>
     </section>
@@ -211,7 +241,7 @@
     <div id="status-text" class="truncate">Ready · Ask Antigravity to compose, re-orchestrate, or modify any section.</div>
     <div class="flex items-center gap-3 font-mono">
       <span id="note-count">0 notes</span>
-      <span id="engine-mode-label" class="hidden sm:inline">Real Acoustic Samples + Concert Hall IR</span>
+      <span class="hidden sm:inline">Web Audio Synth + Concert Hall IR</span>
     </div>
   </footer>
 
@@ -462,130 +492,6 @@ const FAMILY_COLORS = {
 /* ============================================================================
    ORCHESTRAL WEB AUDIO SYNTHESIZER ENGINE
    ============================================================================ */
-const SOUNDFONT_CDN = "https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/";
-const SALAMANDER_CDN = "https://tonejs.github.io/audio/salamander/";
-
-// 65+ Public Free Acoustic & Orchestral Instruments organized by category
-const INSTRUMENT_CATALOG = [
-  { group: "Strings (Acoustic)", family: "strings", items: [
-    ["cello", "Cello", "cello"],
-    ["violin", "Violin", "violin"],
-    ["viola", "Viola", "viola"],
-    ["contrabass", "Contrabass", "contrabass"],
-    ["string_ensemble_1", "String Ensemble 1", "string_ensemble_1"],
-    ["string_ensemble_2", "String Ensemble 2 (Slow)", "string_ensemble_2"],
-    ["tremolo_strings", "Tremolo Strings", "tremolo_strings"],
-    ["pizzicato_strings", "Pizzicato Strings", "pizzicato_strings"],
-    ["harp", "Orchestral Harp", "orchestral_harp"]
-  ]},
-  { group: "Woodwinds", family: "woodwinds", items: [
-    ["flute", "Flute", "flute"],
-    ["piccolo", "Piccolo", "piccolo"],
-    ["oboe", "Oboe", "oboe"],
-    ["english_horn", "English Horn", "english_horn"],
-    ["clarinet", "Clarinet", "clarinet"],
-    ["bass_clarinet", "Bass Clarinet", "clarinet"],
-    ["bassoon", "Bassoon", "bassoon"],
-    ["contrabassoon", "Contrabassoon", "bassoon"],
-    ["recorder", "Recorder", "recorder"],
-    ["pan_flute", "Pan Flute", "pan_flute"],
-    ["shakuhachi", "Shakuhachi", "shakuhachi"],
-    ["ocarina", "Ocarina", "ocarina"],
-    ["soprano_sax", "Soprano Saxophone", "soprano_sax"],
-    ["alto_sax", "Alto Saxophone", "alto_sax"],
-    ["tenor_sax", "Tenor Saxophone", "tenor_sax"],
-    ["baritone_sax", "Baritone Saxophone", "baritone_sax"]
-  ]},
-  { group: "Brass", family: "brass", items: [
-    ["horn", "French Horn", "french_horn"],
-    ["trumpet", "Trumpet", "trumpet"],
-    ["muted_trumpet", "Muted Trumpet", "muted_trumpet"],
-    ["trombone", "Trombone", "trombone"],
-    ["bass_trombone", "Bass Trombone", "trombone"],
-    ["tuba", "Tuba", "tuba"],
-    ["cimbasso", "Cimbasso (Sub Brass)", "tuba"],
-    ["brass_section", "Brass Section", "brass_section"]
-  ]},
-  { group: "Keyboards & Organs", family: "percussion", items: [
-    ["salamander_piano", "Salamander Grand Piano (Studio C5)", "__salamander__"],
-    ["piano", "Acoustic Grand Piano", "acoustic_grand_piano"],
-    ["bright_piano", "Bright Acoustic Piano", "bright_acoustic_piano"],
-    ["electric_piano", "Electric Piano (Rhodes)", "electric_piano_1"],
-    ["harpsichord", "Harpsichord", "harpsichord"],
-    ["celesta", "Celesta", "celesta"],
-    ["organ_pedal", "Church Organ", "church_organ"],
-    ["reed_organ", "Reed Organ", "reed_organ"],
-    ["accordion", "Accordion", "accordion"],
-    ["tango_accordion", "Bandoneon / Tango Accordion", "tango_accordion"]
-  ]},
-  { group: "Guitars & Plucked", family: "strings", items: [
-    ["acoustic_guitar_nylon", "Acoustic Guitar (Nylon)", "acoustic_guitar_nylon"],
-    ["acoustic_guitar_steel", "Acoustic Guitar (Steel)", "acoustic_guitar_steel"],
-    ["electric_guitar_jazz", "Electric Guitar (Jazz)", "electric_guitar_jazz"],
-    ["electric_guitar_clean", "Electric Guitar (Clean)", "electric_guitar_clean"],
-    ["acoustic_bass", "Acoustic Upright Bass", "acoustic_bass"],
-    ["electric_bass_finger", "Electric Bass (Finger)", "electric_bass_finger"],
-    ["banjo", "Banjo", "banjo"]
-  ]},
-  { group: "Choir & Vocals", family: "woodwinds", items: [
-    ["choir_aahs", "Choir Aahs", "choir_aahs"],
-    ["voice_oohs", "Voice Oohs", "voice_oohs"],
-    ["synth_choir", "Synth Choir", "synth_choir"]
-  ]},
-  { group: "World & Ethnic", family: "strings", items: [
-    ["sitar", "Sitar", "sitar"],
-    ["koto", "Koto", "koto"],
-    ["shamisen", "Shamisen", "shamisen"],
-    ["kalimba", "Kalimba", "kalimba"],
-    ["bagpipe", "Bagpipe", "bagpipe"],
-    ["fiddle", "Fiddle", "fiddle"],
-    ["shanai", "Shanai", "shanai"],
-    ["dulcimer", "Dulcimer", "dulcimer"]
-  ]},
-  { group: "Mallet & Percussion", family: "percussion", items: [
-    ["timpani", "Timpani", "timpani"],
-    ["glockenspiel", "Glockenspiel", "glockenspiel"],
-    ["vibraphone", "Vibraphone", "vibraphone"],
-    ["marimba", "Marimba", "marimba"],
-    ["xylophone", "Xylophone", "xylophone"],
-    ["tubular_bells", "Tubular Bells", "tubular_bells"],
-    ["steel_drums", "Steel Drums", "steel_drums"],
-    ["taiko_drum", "Taiko Drum", "taiko_drum"],
-    ["melodic_tom", "Melodic Tom", "melodic_tom"],
-    ["woodblock", "Woodblock", "woodblock"],
-    ["agogo", "Agogo", "agogo"],
-    ["bass_drum", "Gran Cassa (Concert Bass Drum)", null]
-  ]},
-  { group: "Synthesizers (Built-in)", family: "synth", items: [
-    ["synth_arp", "Modular Arp (TRON)", null],
-    ["synth_bass", "Moog Sub Bass", null],
-    ["synth_pad", "Analog Grid Pad", null],
-    ["electro_drums", "Electro Pulse Kit", null]
-  ]}
-];
-
-const SOUNDFONT_MAP = {};
-const INSTRUMENT_META = {};
-for (const cat of INSTRUMENT_CATALOG) {
-  for (const [id, label, sf] of cat.items) {
-    if (sf) SOUNDFONT_MAP[id] = sf;
-    INSTRUMENT_META[id] = { label, family: cat.family, sf };
-  }
-}
-
-const SF_NOTE_NAMES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
-const SALAMANDER_NAMES = ["C", "Cs", "D", "Ds", "E", "F", "Fs", "G", "Gs", "A", "As", "B"];
-function midiToSfNote(midi) {
-  const clamped = Math.max(21, Math.min(108, Math.round(midi)));
-  const octave = Math.floor(clamped / 12) - 1;
-  return SF_NOTE_NAMES[clamped % 12] + octave;
-}
-function midiToSalamanderNote(midi) {
-  const clamped = Math.max(21, Math.min(108, Math.round(midi)));
-  const octave = Math.floor(clamped / 12) - 1;
-  return SALAMANDER_NAMES[clamped % 12] + octave;
-}
-
 class OrchestralEngine {
   constructor() {
     this.ctx = null;
@@ -596,87 +502,6 @@ class OrchestralEngine {
     this.masterAnalyser = null;
     this.trackNodes = new Map();
     this.activeVoices = new Set();
-    this.useRealSamples = true;
-    this.soundfontBank = "MusyngKite"; // MusyngKite | FluidR3_GM | FatBoy
-    this.sampleBuffers = new Map(); // key: `${bank}:${sfName}:${midi}` -> AudioBuffer
-    this.samplePromises = new Map();
-  }
-
-  setSoundfontBank(bank) {
-    this.soundfontBank = bank;
-  }
-
-  _anchorMidi(midi) {
-    // Snap to nearest 3-semitone anchor (C, Eb/Ds, Gb/Fs, A) within C1..C8 for fast loading & natural pitch
-    return Math.max(24, Math.min(108, Math.round(midi / 3) * 3));
-  }
-
-  _sampleKey(sfName, anchorMidi) {
-    const bank = sfName === "__salamander__" ? "Salamander" : this.soundfontBank;
-    return `${bank}:${sfName}:${anchorMidi}`;
-  }
-
-  async _loadSample(sfName, anchorMidi) {
-    const key = this._sampleKey(sfName, anchorMidi);
-    if (this.sampleBuffers.has(key)) return this.sampleBuffers.get(key);
-    if (this.samplePromises.has(key)) return this.samplePromises.get(key);
-    const url = sfName === "__salamander__"
-      ? `${SALAMANDER_CDN}${midiToSalamanderNote(anchorMidi)}.mp3`
-      : `${SOUNDFONT_CDN}${this.soundfontBank}/${sfName}-mp3/${midiToSfNote(anchorMidi)}.mp3`;
-    const p = fetch(url)
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-      .then(arr => this.ctx.decodeAudioData(arr))
-      .then(buf => { this.sampleBuffers.set(key, buf); return buf; })
-      .catch(() => null);
-    this.samplePromises.set(key, p);
-    return p;
-  }
-
-  async preloadScoreSamples(score, onProgress) {
-    if (!this.useRealSamples) return;
-    this.ensureContext();
-    const needed = new Map(); // key -> { sfName, anchor }
-    for (const tr of score.tracks || []) {
-      const sfName = SOUNDFONT_MAP[tr.instrument];
-      if (!sfName) continue;
-      for (const n of tr.notes || []) {
-        const midi = noteToMidi(n[0]);
-        const anchor = this._anchorMidi(midi);
-        const key = this._sampleKey(sfName, anchor);
-        if (!this.sampleBuffers.has(key)) {
-          needed.set(key, { sfName, anchor });
-        }
-      }
-    }
-    if (needed.size === 0) return;
-    let done = 0;
-    const total = needed.size;
-    if (onProgress) onProgress(`Loading ${this.soundfontBank} samples (0/${total})…`);
-    const tasks = Array.from(needed.values()).map(({ sfName, anchor }) =>
-      this._loadSample(sfName, anchor).then(() => {
-        done++;
-        if (onProgress) onProgress(`Loading ${this.soundfontBank} samples (${done}/${total})…`);
-      })
-    );
-    await Promise.all(tasks);
-  }
-
-  _getNearestSample(sfName, midi) {
-    const anchor = this._anchorMidi(midi);
-    const exact = this.sampleBuffers.get(this._sampleKey(sfName, anchor));
-    if (exact) return { buffer: exact, rootMidi: anchor };
-    // Fallback: find closest loaded buffer for this instrument in active bank
-    const bank = sfName === "__salamander__" ? "Salamander" : this.soundfontBank;
-    const prefix = `${bank}:${sfName}:`;
-    let best = null;
-    let bestDist = Infinity;
-    for (const [k, buf] of this.sampleBuffers.entries()) {
-      if (!k.startsWith(prefix)) continue;
-      const m = Number(k.slice(prefix.length));
-      const d = Math.abs(m - midi);
-      if (d < bestDist) { bestDist = d; best = { buffer: buf, rootMidi: m }; }
-    }
-    return best;
   }
 
   ensureContext() {
@@ -839,49 +664,6 @@ class OrchestralEngine {
     envGain.connect(destNode);
 
     const stopHandles = [];
-
-    // Real recorded acoustic SoundFont sample playback (MusyngKite)
-    const sfName = this.useRealSamples ? SOUNDFONT_MAP[inst] : null;
-    if (sfName) {
-      const sample = this._getNearestSample(sfName, midi);
-      if (sample && sample.buffer) {
-        const src = ctx.createBufferSource();
-        src.buffer = sample.buffer;
-        src.playbackRate.setValueAtTime(Math.pow(2, (midi - sample.rootMidi) / 12), startTime);
-
-        const isPlucked = inst === "harp" || inst === "celesta" || inst === "timpani" || inst === "piano" || art === "pizzicato";
-        const isShort = art === "staccato" || art === "pizzicato";
-        const effDur = isShort ? Math.min(durationSec, 0.24) : durationSec;
-        const atk = art === "marcato" ? 0.015 : (isPlucked ? 0.005 : 0.045);
-        const rel = isPlucked ? Math.max(0.35, Math.min(1.4, sample.buffer.duration - effDur)) : (isShort ? 0.14 : 0.38);
-        const peak = vel * (art === "marcato" ? 0.95 : 0.82);
-
-        envGain.gain.setValueAtTime(0.0001, startTime);
-        envGain.gain.linearRampToValueAtTime(peak, startTime + atk);
-        envGain.gain.setValueAtTime(peak * (isPlucked ? 0.72 : 0.92), startTime + Math.max(atk + 0.02, effDur));
-        envGain.gain.exponentialRampToValueAtTime(0.0001, startTime + effDur + rel);
-
-        src.connect(envGain);
-        src.start(startTime);
-        src.stop(startTime + effDur + rel + 0.05);
-        stopHandles.push(src);
-
-        if (!trackOffline) {
-          const cleanup = () => {
-            stopHandles.forEach(h => { try { h.stop(); } catch {} });
-            try { envGain.disconnect(); } catch {}
-            this.activeVoices.delete(cleanup);
-          };
-          this.activeVoices.add(cleanup);
-          const ms = Math.max(100, (startTime + effDur + rel + 0.2 - ctx.currentTime) * 1000);
-          setTimeout(() => this.activeVoices.delete(cleanup), ms);
-        }
-        return;
-      } else if (!trackOffline) {
-        // Trigger lazy background fetch for future notes (e.g. clicking piano roll)
-        this._loadSample(sfName, this._anchorMidi(midi));
-      }
-    }
 
     if (inst === "synth_arp") {
       // Classic TRON / Moog modular arpeggiator: dual detuned saw/square + snappy resonant lowpass envelope
@@ -1438,11 +1220,6 @@ class OrchestralEngine {
   }
 
   async renderWav(score) {
-    if (this.useRealSamples) {
-      await this.preloadScoreSamples(score, (msg) => {
-        if (typeof setStatus === "function") setStatus(msg);
-      });
-    }
     const totalBeats = score.bars * score.timeSignature[0];
     const secPerBeat = 60 / score.bpm;
     const totalSec = totalBeats * secPerBeat + 3.0;
@@ -1593,16 +1370,11 @@ function setStatus(msg) {
   document.getElementById("status-text").textContent = msg;
 }
 
-async function startPlayback() {
+function startPlayback() {
   engine.ensureContext();
   engine.updateMix(state.score);
   if (state.isPlaying) return;
   if (state.currentBeat >= totalBeats()) state.currentBeat = 0;
-
-  if (engine.useRealSamples) {
-    await engine.preloadScoreSamples(state.score, (msg) => setStatus(msg));
-  }
-  if (state.isPlaying) return;
 
   state.isPlaying = true;
   state.playStartAudioTime = engine.ctx.currentTime + 0.04;
@@ -1611,7 +1383,7 @@ async function startPlayback() {
 
   document.getElementById("play-icon").textContent = "❚❚";
   document.getElementById("play-label").textContent = "Pause";
-  setStatus((engine.useRealSamples ? "Playing (Real Samples) — " : "Playing (Synth) — ") + state.score.title);
+  setStatus("Playing — " + state.score.title);
 
   state.schedulerTimer = setInterval(scheduleWindow, 25);
 }
@@ -1896,8 +1668,8 @@ function drawTimeline() {
 /* ============================================================================
    PIANO ROLL VIEW
    ============================================================================ */
-const PR_KEY_W = 52;
-const PR_ROW_H = 14;
+const PR_KEY_W = 56;
+let PR_ROW_H = 18;
 const PR_MIN_MIDI = 24; // C1
 const PR_MAX_MIDI = 96; // C7
 
@@ -1911,24 +1683,9 @@ function syncPianoRollSelectors() {
     if (tr.id === state.selectedTrackId) opt.selected = true;
     sel.appendChild(opt);
   });
-  const instSel = document.getElementById("pr-instrument-select");
-  if (instSel && instSel.options.length === 0) {
-    for (const cat of INSTRUMENT_CATALOG) {
-      const og = document.createElement("optgroup");
-      og.label = cat.group;
-      for (const [id, label] of cat.items) {
-        const opt = document.createElement("option");
-        opt.value = id;
-        opt.textContent = label;
-        og.appendChild(opt);
-      }
-      instSel.appendChild(og);
-    }
-  }
   const cur = state.score.tracks.find(t => t.id === state.selectedTrackId);
   if (cur) {
     document.getElementById("pr-articulation-select").value = cur.articulation || "arco";
-    if (instSel) instSel.value = cur.instrument || "cello";
   }
 }
 
@@ -2143,77 +1900,6 @@ window.DAW = {
    EVENT WIRING
    ============================================================================ */
 document.getElementById("btn-play").addEventListener("click", () => state.isPlaying ? pausePlayback() : startPlayback());
-document.getElementById("btn-sound-mode").addEventListener("click", () => {
-  engine.useRealSamples = !engine.useRealSamples;
-  const btn = document.getElementById("btn-sound-mode");
-  const lbl = document.getElementById("engine-mode-label");
-  if (engine.useRealSamples) {
-    btn.textContent = "🎻 Real Samples";
-    btn.className = "ios-btn ios-pill px-3 py-1.5 rounded-full text-[var(--success)] font-semibold text-xs cursor-pointer hover:border-[var(--success)]";
-    if (lbl) lbl.textContent = "Real Acoustic Samples + Concert Hall IR";
-    setStatus("Switched to Real Acoustic Samples (MusyngKite SoundFont)");
-  } else {
-    btn.textContent = "🎛 Built-in Synth";
-    btn.className = "ios-btn ios-pill px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:border-[var(--primary)]";
-    if (lbl) lbl.textContent = "Web Audio Synth + Concert Hall IR";
-    setStatus("Switched to Built-in Web Audio Synth");
-  }
-});
-document.getElementById("soundfont-bank-select").addEventListener("change", (e) => {
-  const bank = e.target.value;
-  engine.setSoundfontBank(bank);
-  const lbl = document.getElementById("engine-mode-label");
-  if (engine.useRealSamples && lbl) {
-    lbl.textContent = `${bank} Samples + Concert Hall IR`;
-  }
-  setStatus(`Switched public SoundFont library to ${bank}`);
-});
-document.getElementById("pr-instrument-select").addEventListener("change", async (e) => {
-  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
-  if (!tr) return;
-  const newInst = e.target.value;
-  const meta = INSTRUMENT_META[newInst];
-  tr.instrument = newInst;
-  if (meta) {
-    tr.family = meta.family;
-    tr.name = meta.label;
-  }
-  renderTrackHeaders();
-  syncPianoRollSelectors();
-  renderMixer();
-  drawAllCanvases();
-  setStatus(`Changed track instrument to ${tr.name}`);
-  if (engine.useRealSamples && SOUNDFONT_MAP[newInst]) {
-    engine.ensureContext();
-    await engine.preloadScoreSamples({ tracks: [tr] }, (msg) => setStatus(msg));
-    setStatus(`Loaded real samples for ${tr.name}`);
-  }
-});
-document.getElementById("btn-add-track").addEventListener("click", () => {
-  const idx = state.score.tracks.length + 1;
-  const newTrack = {
-    id: "track_" + Date.now(),
-    name: "Salamander Grand Piano (Studio C5)",
-    family: "percussion",
-    instrument: "salamander_piano",
-    articulation: "arco",
-    volume: 0.80,
-    pan: 0.0,
-    reverb: 0.42,
-    mute: false,
-    solo: false,
-    notes: []
-  };
-  state.score.tracks.push(newTrack);
-  state.selectedTrackId = newTrack.id;
-  engine.rebuildTracks(state.score);
-  renderTrackHeaders();
-  syncPianoRollSelectors();
-  renderMixer();
-  drawAllCanvases();
-  setView("pianoroll");
-  setStatus(`Added track #${idx}: ${newTrack.name} — pick any of 65+ instruments in the toolbar!`);
-});
 document.getElementById("btn-stop").addEventListener("click", stopPlayback);
 
 const btnLoop = document.getElementById("btn-loop");
@@ -2413,6 +2099,34 @@ window.addEventListener("resize", drawAllCanvases);
 /* === AGENT_LIBRARY_START === */
 const AGENT_LIBRARY = [
   {
+    id: "blank_canvas",
+    tag: "Blank Template · Start Fresh",
+    description: "Empty 16-bar hybrid orchestra template (Violins, Cellos, Contrabass, Flute, French Horns, Modular Arp, Moog Sub Bass, Timpani) ready for your own notes or a new prompt.",
+    score: {
+      title: "Untitled Composition (Blank)",
+      composer: "You & Antigravity",
+      bpm: 110,
+      timeSignature: [4, 4],
+      bars: 16,
+      reverbWet: 0.40,
+      masterVolume: 0.85,
+      markers: [
+        { bar: 1, label: "Section A" },
+        { bar: 9, label: "Section B" }
+      ],
+      tracks: [
+        { id: "violins1", name: "Violins I", family: "strings", instrument: "violin", articulation: "arco", volume: 0.78, pan: -0.40, reverb: 0.50, mute: false, solo: false, notes: [] },
+        { id: "cellos", name: "Cellos (Acoustic)", family: "strings", instrument: "cello", articulation: "arco", volume: 0.84, pan: 0.35, reverb: 0.45, mute: false, solo: false, notes: [] },
+        { id: "contrabass", name: "Contrabass", family: "strings", instrument: "contrabass", articulation: "arco", volume: 0.82, pan: 0.48, reverb: 0.35, mute: false, solo: false, notes: [] },
+        { id: "flute", name: "Flute", family: "woodwinds", instrument: "flute", articulation: "arco", volume: 0.65, pan: -0.15, reverb: 0.52, mute: false, solo: false, notes: [] },
+        { id: "horns", name: "French Horns", family: "brass", instrument: "horn", articulation: "marcato", volume: 0.80, pan: -0.28, reverb: 0.54, mute: false, solo: false, notes: [] },
+        { id: "synth_arp", name: "Modular Arp", family: "synth", instrument: "synth_arp", articulation: "staccato", volume: 0.72, pan: -0.20, reverb: 0.45, mute: false, solo: false, notes: [] },
+        { id: "synth_bass", name: "Moog Sub Bass", family: "synth", instrument: "synth_bass", articulation: "staccato", volume: 0.86, pan: 0.0, reverb: 0.18, mute: false, solo: false, notes: [] },
+        { id: "timpani", name: "Timpani", family: "percussion", instrument: "timpani", articulation: "staccato", volume: 0.84, pan: 0.0, reverb: 0.45, mute: false, solo: false, notes: [] }
+      ]
+    }
+  },
+  {
     id: "tron_neon_overture",
     tag: "Hybrid Synth-Orchestra · TRON Style",
     description: "32-bar C minor Daft Punk TRON: Legacy-inspired soundtrack with 16th-note modular arpeggiator, Moog sub-bass, 808/909 pulse, acoustic strings, low brass, and 32' pipe organ.",
@@ -2539,6 +2253,16 @@ window.DAW.loadFromLibrary = (id) => {
   const found = getAllLibraryItems().find(i => i.id === id);
   if (found) window.DAW.loadScore(found.score);
 };
+
+// Piano Roll Vertical Row Height Rocker
+function setPrRowH(val) {
+  PR_ROW_H = Math.max(12, Math.min(40, val));
+  const rd = document.getElementById("pr-row-readout");
+  if (rd) rd.textContent = PR_ROW_H + "px";
+  drawPianoRoll();
+}
+document.getElementById("btn-pr-zoom-in").addEventListener("click", () => setPrRowH(PR_ROW_H + 4));
+document.getElementById("btn-pr-zoom-out").addEventListener("click", () => setPrRowH(PR_ROW_H - 4));
 
 // Init
 renderHeaderMeta();
