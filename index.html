@@ -99,7 +99,7 @@
     .daw-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.16); border-radius: 9999px; }
   </style>
 </head>
-<body class="bg-white text-[#1d1d1f] antialiased m-0 p-2.5 sm:p-4 min-h-screen flex flex-col gap-3" style="background-image: radial-gradient(circle at 8% 4%, rgba(0, 122, 255, 0.08), transparent 36%), radial-gradient(circle at 92% 8%, rgba(175, 82, 222, 0.07), transparent 34%), radial-gradient(circle at 50% 96%, rgba(52, 199, 89, 0.06), transparent 40%);">
+<body class="bg-white text-[#1d1d1f] antialiased m-0 p-2.5 sm:p-4 h-screen overflow-hidden flex flex-col gap-3" style="background-image: radial-gradient(circle at 8% 4%, rgba(0, 122, 255, 0.08), transparent 36%), radial-gradient(circle at 92% 8%, rgba(175, 82, 222, 0.07), transparent 34%), radial-gradient(circle at 50% 96%, rgba(52, 199, 89, 0.06), transparent 40%);">
 
   <!-- Floating 2027 Apple iOS Liquid Glass Top Bar -->
   <header class="ios-glass rounded-[24px] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sticky top-2 z-20">
@@ -170,8 +170,6 @@
           <div class="my-1 border-t border-black/[0.06]"></div>
           <button data-sf-opt="real_samples" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 flex items-center justify-between cursor-pointer"><span>✨ Real Samples (Auto)</span><span class="sf-check text-[#007aff] font-bold hidden">✓</span></button>
           <button data-sf-opt="builtin_synth" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 flex items-center justify-between cursor-pointer"><span>🎛 Built-in Synth</span><span class="sf-check text-[#007aff] font-bold hidden">✓</span></button>
-          <div class="my-1 border-t border-black/[0.06]"></div>
-          <button data-sf-opt="sample_mic" class="sf-opt-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-black/5 text-[#ff3b30] font-semibold flex items-center justify-between cursor-pointer"><span>🎤 Sample with Mic</span></button>
         </div>
       </div>
 
@@ -294,13 +292,28 @@
             </div>
           </div>
 
+          <button id="btn-pr-select" class="ios-btn ios-glass-btn px-3 py-1 rounded-full text-xs font-medium cursor-pointer" title="Drag a box to select multiple notes">⬚ Select</button>
+
+          <!-- Multi-Select Bulk Actions (shown when 1+ notes selected) -->
+          <div id="pr-selection-bar" class="hidden flex flex-wrap items-center gap-1 ios-pill rounded-full px-2 py-0.5">
+            <span id="pr-sel-count" class="text-[11px] font-semibold text-[#007aff] px-1">0 sel</span>
+            <button id="btn-pr-sel-left" class="ios-btn ios-glass-btn px-2 py-0.5 rounded-full text-[11px] font-medium cursor-pointer" title="Move left (-0.5 beat)">←</button>
+            <button id="btn-pr-sel-right" class="ios-btn ios-glass-btn px-2 py-0.5 rounded-full text-[11px] font-medium cursor-pointer" title="Move right (+0.5 beat)">→</button>
+            <button id="btn-pr-sel-up" class="ios-btn ios-glass-btn px-2 py-0.5 rounded-full text-[11px] font-medium cursor-pointer" title="Transpose up (+1 semitone)">↑</button>
+            <button id="btn-pr-sel-down" class="ios-btn ios-glass-btn px-2 py-0.5 rounded-full text-[11px] font-medium cursor-pointer" title="Transpose down (-1 semitone)">↓</button>
+            <button id="btn-pr-sel-copy" class="ios-btn ios-glass-btn px-2 py-0.5 rounded-full text-[11px] font-medium cursor-pointer">Copy</button>
+            <button id="btn-pr-sel-newtrack" class="ios-btn ios-glass-btn px-2 py-0.5 rounded-full text-[11px] font-medium cursor-pointer">→ New Track</button>
+            <button id="btn-pr-sel-delete" class="ios-btn ios-glass-btn px-2 py-0.5 rounded-full text-[11px] font-semibold text-[#ff3b30] cursor-pointer">Delete</button>
+            <button id="btn-pr-sel-clear" class="ios-btn px-1.5 py-0.5 rounded-full text-[11px] text-[#6e6e73] hover:text-[#1d1d1f] cursor-pointer" title="Clear selection">✕</button>
+          </div>
+
           <span class="text-[#6e6e73] hidden lg:inline">Tap to add/remove · Long-press note to resize</span>
         </div>
         <div class="flex items-center gap-2">
           <button id="btn-audition-track" class="ios-btn ios-glass-btn px-3.5 py-1 rounded-full text-xs font-medium cursor-pointer">Solo &amp; Play</button>
         </div>
       </div>
-      <div id="pr-scroll" class="flex-1 overflow-auto daw-scroll bg-white/85 relative touch-none">
+      <div id="pr-scroll" class="flex-1 overflow-auto daw-scroll bg-white/85 relative">
         <canvas id="pr-canvas" class="block cursor-crosshair"></canvas>
       </div>
     </section>
@@ -362,6 +375,79 @@
       </div>
       <div id="library-list" class="p-5 flex-1 overflow-y-auto daw-scroll space-y-2.5">
         <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Sample (Custom Pitch-Shifted Synth) Modal -->
+  <div id="sample-recorder-modal" class="hidden fixed inset-0 z-50 bg-white/60 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="ios-glass rounded-[28px] w-full max-w-md flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border)]/60 flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-semibold text-[#1d1d1f]">🎤 Record Sample Instrument</h2>
+          <p class="text-xs text-[#6e6e73]">Record one note — the DAW pitch-shifts it across the entire keyboard</p>
+        </div>
+        <button id="btn-close-sampler" class="ios-btn ios-glass-btn px-3 py-1 rounded-full text-xs font-medium cursor-pointer">Close</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="ios-pill rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-semibold text-[#1d1d1f]">Target Base Pitch</div>
+            <div class="text-[11px] text-[#6e6e73]">Record this note so all other keys stay in tune</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select id="sampler-base-pitch" class="ios-glass-btn rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer focus:outline-none">
+              <option value="48">C3</option>
+              <option value="50">D3</option>
+              <option value="52">E3</option>
+              <option value="53">F3</option>
+              <option value="55">G3</option>
+              <option value="57">A3</option>
+              <option value="59">B3</option>
+              <option value="60" selected>C4 (Middle C)</option>
+              <option value="62">D4</option>
+              <option value="64">E4</option>
+              <option value="65">F4</option>
+              <option value="67">G4</option>
+              <option value="69">A4 (440 Hz)</option>
+              <option value="71">B4</option>
+              <option value="72">C5</option>
+            </select>
+            <button id="btn-sampler-ref-tone" class="ios-btn ios-glass-btn px-2.5 py-1.5 rounded-full text-[#007aff] font-semibold cursor-pointer" title="Play reference pitch">▶ Hear</button>
+          </div>
+        </div>
+
+        <div class="ios-pill rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-[#1d1d1f]">🎯 Live Mic Pitch Tuner</span>
+            <button id="btn-sampler-tuner" class="ios-btn ios-glass-btn px-3 py-1 rounded-full text-[#007aff] font-semibold cursor-pointer">Start Tuner</button>
+          </div>
+          <div class="flex items-center justify-between bg-white/70 rounded-xl px-3 py-2 border border-black/[0.05]">
+            <div class="flex items-baseline gap-2">
+              <span id="tuner-note" class="text-xl font-bold font-mono text-[#1d1d1f]">--</span>
+              <span id="tuner-freq" class="text-[11px] font-mono text-[#6e6e73]">0.0 Hz</span>
+            </div>
+            <span id="tuner-cents" class="text-xs font-semibold text-[#6e6e73]">Tap Start Tuner to check pitch</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[#6e6e73]">Recommended length: <strong class="text-[#1d1d1f]">3.0s</strong></span>
+          <label class="flex items-center gap-1.5 cursor-pointer font-medium text-[#1d1d1f]">
+            <input id="sampler-bypass-limit" type="checkbox" class="accent-[#007aff]" />
+            Bypass 3s limit
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-sampler-rec" class="flex-1 ios-btn px-3 py-2 rounded-full bg-[#ff3b30] text-white font-semibold cursor-pointer">● Record Sample</button>
+          <button id="btn-sampler-stop" class="ios-btn ios-glass-btn px-3.5 py-2 rounded-full font-medium cursor-pointer">■ Stop</button>
+          <button id="btn-sampler-preview" class="ios-btn ios-glass-btn px-3.5 py-2 rounded-full font-medium text-[#007aff] cursor-pointer" disabled>▶ Preview</button>
+        </div>
+        <div id="sampler-status" class="text-[11px] text-[#6e6e73] text-center">Ready to record your custom tone.</div>
+      </div>
+      <div class="px-5 py-3 border-t border-[var(--border)]/60 flex justify-end gap-2">
+        <button id="btn-sampler-apply" class="ios-btn ios-primary-btn px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer disabled:opacity-40" disabled>Use Sample on Track</button>
       </div>
     </div>
   </div>
@@ -575,6 +661,9 @@ const SALAMANDER_CDN = "https://tonejs.github.io/audio/salamander/";
 
 // 65+ Public Free Acoustic & Orchestral Instruments organized by category
 const INSTRUMENT_CATALOG = [
+  { group: "Custom Mic Sampler", family: "synth", items: [
+    ["custom_sampler", "🎤 Record Sample (Custom Pitch Synth)", null]
+  ]},
   { group: "Strings (Acoustic)", family: "strings", items: [
     ["cello", "Cello", "cello"],
     ["violin", "Violin", "violin"],
@@ -945,6 +1034,42 @@ class OrchestralEngine {
     envGain.connect(destNode);
 
     const stopHandles = [];
+
+    // Custom Mic-Recorded Pitch-Shifted Sampler playback
+    if (inst === "custom_sampler" && track.customSample && track.customSample.buffer) {
+      const cs = track.customSample;
+      const src = ctx.createBufferSource();
+      src.buffer = cs.buffer;
+      src.playbackRate.setValueAtTime(Math.pow(2, (midi - (cs.rootMidi ?? 60)) / 12), startTime);
+
+      const isShort = art === "staccato" || art === "pizzicato";
+      const effDur = isShort ? Math.min(durationSec, 0.24) : durationSec;
+      const atk = 0.015;
+      const rel = isShort ? 0.12 : 0.30;
+      const peak = vel * 0.92;
+
+      envGain.gain.setValueAtTime(0.0001, startTime);
+      envGain.gain.linearRampToValueAtTime(peak, startTime + atk);
+      envGain.gain.setValueAtTime(peak * 0.9, startTime + Math.max(atk + 0.02, effDur));
+      envGain.gain.exponentialRampToValueAtTime(0.0001, startTime + effDur + rel);
+
+      src.connect(envGain);
+      src.start(startTime);
+      src.stop(startTime + effDur + rel + 0.05);
+      stopHandles.push(src);
+
+      if (!trackOffline) {
+        const cleanup = () => {
+          stopHandles.forEach(h => { try { h.stop(); } catch {} });
+          try { envGain.disconnect(); } catch {}
+          this.activeVoices.delete(cleanup);
+        };
+        this.activeVoices.add(cleanup);
+        const ms = Math.max(100, (startTime + effDur + rel + 0.2 - ctx.currentTime) * 1000);
+        setTimeout(() => this.activeVoices.delete(cleanup), ms);
+      }
+      return;
+    }
 
     // Real recorded acoustic SoundFont sample playback
     const sfName = this.useRealSamples ? SOUNDFONT_MAP[inst] : null;
@@ -2295,13 +2420,29 @@ function drawPianoRoll() {
     const y = RULER_H + (PR_MAX_MIDI - m) * PR_ROW_H + 1;
     const x = PR_KEY_W + n[1] * pxB;
     const nw = Math.max(6, n[2] * pxB - 2);
-    ctx.fillStyle = col;
-    ctx.globalAlpha = 0.55 + (n[3] ?? 0.75) * 0.45;
+    const isSel = state.prSelectedNotes && state.prSelectedNotes.has(n);
+    ctx.fillStyle = isSel ? "#007aff" : col;
+    ctx.globalAlpha = isSel ? 0.95 : (0.55 + (n[3] ?? 0.75) * 0.45);
     ctx.fillRect(x, y, nw, PR_ROW_H - 2);
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = "#ffffff55";
+    ctx.strokeStyle = isSel ? "#1d1d1f" : "#ffffff55";
+    ctx.lineWidth = isSel ? 1.5 : 1;
     ctx.strokeRect(x, y, nw, PR_ROW_H - 2);
   });
+
+  // Windows-style Marquee Selection Box
+  if (state.prMarquee) {
+    const mq = state.prMarquee;
+    const rx = Math.min(mq.x1, mq.x2);
+    const ry = Math.min(mq.y1, mq.y2);
+    const rw = Math.abs(mq.x2 - mq.x1);
+    const rh = Math.abs(mq.y2 - mq.y1);
+    ctx.fillStyle = "rgba(0, 122, 255, 0.14)";
+    ctx.strokeStyle = "#007aff";
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeRect(rx, ry, rw, rh);
+  }
 
   // Playhead
   const px = PR_KEY_W + state.currentBeat * pxB;
@@ -2767,6 +2908,10 @@ function buildInstPopover() {
         prInstPopover.classList.add("hidden");
         const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
         if (!tr) return;
+        if (id === "custom_sampler") {
+          openSampleRecorderModal(tr);
+          return;
+        }
         const meta = INSTRUMENT_META[id];
         tr.instrument = id;
         if (meta) { tr.family = meta.family; tr.name = meta.label; }
@@ -2941,10 +3086,123 @@ document.getElementById("btn-audition-track").addEventListener("click", () => {
 });
 
 const prCanvasEl = document.getElementById("pr-canvas");
+state.prSelectMode = false;
+state.prSelectedNotes = new Set();
+state.prMarquee = null;
+
+function syncPrSelectionBar() {
+  const bar = document.getElementById("pr-selection-bar");
+  const cnt = document.getElementById("pr-sel-count");
+  const n = state.prSelectedNotes.size;
+  if (bar) bar.classList.toggle("hidden", n === 0);
+  if (cnt) cnt.textContent = `${n} sel`;
+}
+
+document.getElementById("btn-pr-select").addEventListener("click", () => {
+  state.prSelectMode = !state.prSelectMode;
+  const btn = document.getElementById("btn-pr-select");
+  btn.classList.toggle("text-[#007aff]", state.prSelectMode);
+  btn.classList.toggle("font-semibold", state.prSelectMode);
+  if (!state.prSelectMode) {
+    state.prMarquee = null;
+    drawPianoRoll();
+  }
+  setStatus(state.prSelectMode ? "Multi-Select ON — drag a box over notes to select them" : "Multi-Select OFF");
+});
+
+document.getElementById("btn-pr-sel-clear").addEventListener("click", () => {
+  state.prSelectedNotes.clear();
+  syncPrSelectionBar();
+  drawPianoRoll();
+});
+document.getElementById("btn-pr-sel-left").addEventListener("click", () => {
+  state.prSelectedNotes.forEach(n => { n[1] = Math.max(0, n[1] - 0.5); });
+  drawAllCanvases();
+});
+document.getElementById("btn-pr-sel-right").addEventListener("click", () => {
+  const maxB = totalBeats();
+  state.prSelectedNotes.forEach(n => { n[1] = Math.min(maxB - 0.5, n[1] + 0.5); });
+  drawAllCanvases();
+});
+document.getElementById("btn-pr-sel-up").addEventListener("click", () => {
+  state.prSelectedNotes.forEach(n => { n[0] = midiToName(Math.min(PR_MAX_MIDI, noteToMidi(n[0]) + 1)); });
+  drawAllCanvases();
+});
+document.getElementById("btn-pr-sel-down").addEventListener("click", () => {
+  state.prSelectedNotes.forEach(n => { n[0] = midiToName(Math.max(PR_MIN_MIDI, noteToMidi(n[0]) - 1)); });
+  drawAllCanvases();
+});
+document.getElementById("btn-pr-sel-copy").addEventListener("click", () => {
+  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+  if (!tr || state.prSelectedNotes.size === 0) return;
+  const selArr = Array.from(state.prSelectedNotes);
+  const minB = Math.min(...selArr.map(n => n[1]));
+  const maxEnd = Math.max(...selArr.map(n => n[1] + n[2]));
+  const shift = Math.max(0.5, maxEnd - minB);
+  const newSet = new Set();
+  selArr.forEach(n => {
+    const copy = [n[0], n[1] + shift, n[2], n[3]];
+    tr.notes.push(copy);
+    newSet.add(copy);
+  });
+  state.prSelectedNotes = newSet;
+  syncPrSelectionBar();
+  renderHeaderMeta();
+  renderTrackHeaders();
+  drawAllCanvases();
+  setStatus(`Copied ${selArr.length} notes`);
+});
+document.getElementById("btn-pr-sel-newtrack").addEventListener("click", () => {
+  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+  if (!tr || state.prSelectedNotes.size === 0) return;
+  const moved = Array.from(state.prSelectedNotes);
+  tr.notes = tr.notes.filter(n => !state.prSelectedNotes.has(n));
+  const newTrack = {
+    id: "track_" + Date.now(),
+    name: tr.name + " (Split)",
+    family: tr.family,
+    instrument: tr.instrument,
+    articulation: tr.articulation || "arco",
+    volume: tr.volume ?? 0.8,
+    pan: tr.pan ?? 0,
+    reverb: tr.reverb ?? 0.42,
+    mute: false,
+    solo: false,
+    notes: moved,
+    customSample: tr.customSample
+  };
+  state.score.tracks.push(newTrack);
+  state.selectedTrackId = newTrack.id;
+  state.prSelectedNotes.clear();
+  syncPrSelectionBar();
+  engine.rebuildTracks(state.score);
+  renderHeaderMeta();
+  renderTrackHeaders();
+  syncPianoRollSelectors();
+  renderMixer();
+  drawAllCanvases();
+  setStatus(`Moved ${moved.length} notes to new track "${newTrack.name}"`);
+});
+document.getElementById("btn-pr-sel-delete").addEventListener("click", () => {
+  const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+  if (!tr || state.prSelectedNotes.size === 0) return;
+  const count = state.prSelectedNotes.size;
+  tr.notes = tr.notes.filter(n => !state.prSelectedNotes.has(n));
+  state.prSelectedNotes.clear();
+  syncPrSelectionBar();
+  renderHeaderMeta();
+  renderTrackHeaders();
+  drawAllCanvases();
+  setStatus(`Deleted ${count} selected notes`);
+});
+
 let prLongPressTimer = null;
 let prResizingNote = null;
 let prDidResize = false;
 let prPinchState = null;
+let prTouchStartPos = null;
+let prTouchMoved = false;
+let prLastTouchTime = 0;
 
 function prHandlePointerDown(clientX, clientY) {
   const rect = prCanvasEl.getBoundingClientRect();
@@ -2958,12 +3216,17 @@ function prHandlePointerDown(clientX, clientY) {
   }
   if (x <= PR_KEY_W || y < RULER_H) return;
 
+  if (state.prSelectMode) {
+    state.prMarquee = { x1: x, y1: y, x2: x, y2: y };
+    drawPianoRoll();
+    return;
+  }
+
   const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
   if (!tr) return;
 
   const midi = PR_MAX_MIDI - Math.floor((y - RULER_H) / PR_ROW_H);
   const beatRaw = (x - PR_KEY_W) / pxB;
-  const beatSnap = Math.floor(beatRaw * 2) / 2;
   const existingIdx = tr.notes.findIndex(n => noteToMidi(n[0]) === midi && beatRaw >= n[1] && beatRaw <= n[1] + n[2]);
 
   prDidResize = false;
@@ -2972,27 +3235,26 @@ function prHandlePointerDown(clientX, clientY) {
 
   if (existingIdx >= 0) {
     const noteRef = tr.notes[existingIdx];
-    // Long-press (~350ms) enters note-length resize mode instead of deleting
     prLongPressTimer = setTimeout(() => {
+      if (prTouchMoved) return;
       prResizingNote = noteRef;
       prDidResize = true;
       setStatus(`Resizing note ${noteRef[0]} — drag left/right to adjust length (${noteRef[2]} beats)`);
     }, 350);
-  } else {
-    tr.notes.push([midiToName(midi), beatSnap, 1, 0.78]);
-    engine.ensureContext();
-    const node = engine.trackNodes.get(tr.id);
-    if (node) engine.triggerNote(engine.ctx, node.gain, tr, midi, engine.ctx.currentTime, 0.45, 0.78);
-    renderHeaderMeta();
-    renderTrackHeaders();
-    drawAllCanvases();
   }
 }
 
-function prHandlePointerMove(clientX) {
-  if (!prResizingNote) return;
+function prHandlePointerMove(clientX, clientY) {
   const rect = prCanvasEl.getBoundingClientRect();
   const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  if (state.prMarquee) {
+    state.prMarquee.x2 = x;
+    state.prMarquee.y2 = y;
+    drawPianoRoll();
+    return;
+  }
+  if (!prResizingNote) return;
   const pxB = Math.max(48, state.zoomPxPerBeat);
   const beatRaw = (x - PR_KEY_W) / pxB;
   const newDur = Math.max(0.25, Math.round((beatRaw - prResizingNote[1]) * 4) / 4);
@@ -3007,39 +3269,90 @@ function prHandlePointerUp(clientX, clientY) {
   if (prLongPressTimer) {
     clearTimeout(prLongPressTimer);
     prLongPressTimer = null;
-    // Short tap on existing note -> delete it
-    if (!prDidResize && clientX !== null && clientY !== null) {
-      const rect = prCanvasEl.getBoundingClientRect();
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
-      const pxB = Math.max(48, state.zoomPxPerBeat);
-      const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
-      if (tr && x > PR_KEY_W && y >= RULER_H) {
-        const midi = PR_MAX_MIDI - Math.floor((y - RULER_H) / PR_ROW_H);
-        const beatRaw = (x - PR_KEY_W) / pxB;
-        const existingIdx = tr.notes.findIndex(n => noteToMidi(n[0]) === midi && beatRaw >= n[1] && beatRaw <= n[1] + n[2]);
-        if (existingIdx >= 0) {
-          tr.notes.splice(existingIdx, 1);
-          renderHeaderMeta();
-          renderTrackHeaders();
-          drawAllCanvases();
+  }
+  if (state.prMarquee) {
+    const mq = state.prMarquee;
+    const rx1 = Math.min(mq.x1, mq.x2), rx2 = Math.max(mq.x1, mq.x2);
+    const ry1 = Math.min(mq.y1, mq.y2), ry2 = Math.max(mq.y1, mq.y2);
+    const pxB = Math.max(48, state.zoomPxPerBeat);
+    const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+    state.prSelectedNotes.clear();
+    if (tr) {
+      tr.notes.forEach(n => {
+        const m = noteToMidi(n[0]);
+        const ny = RULER_H + (PR_MAX_MIDI - m) * PR_ROW_H;
+        const nx1 = PR_KEY_W + n[1] * pxB;
+        const nx2 = nx1 + Math.max(6, n[2] * pxB);
+        if (nx2 >= rx1 && nx1 <= rx2 && ny + PR_ROW_H >= ry1 && ny <= ry2) {
+          state.prSelectedNotes.add(n);
         }
+      });
+    }
+    state.prMarquee = null;
+    syncPrSelectionBar();
+    drawPianoRoll();
+    return;
+  }
+
+  // Short tap (not scrolled, not resized): toggle note (delete if existing, add if empty)
+  if (!prDidResize && !prTouchMoved && clientX !== null && clientY !== null) {
+    const rect = prCanvasEl.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    const pxB = Math.max(48, state.zoomPxPerBeat);
+    const tr = state.score.tracks.find(t => t.id === state.selectedTrackId);
+    if (tr && x > PR_KEY_W && y >= RULER_H) {
+      const midi = PR_MAX_MIDI - Math.floor((y - RULER_H) / PR_ROW_H);
+      const beatRaw = (x - PR_KEY_W) / pxB;
+      const beatSnap = Math.floor(beatRaw * 2) / 2;
+      const existingIdx = tr.notes.findIndex(n => noteToMidi(n[0]) === midi && beatRaw >= n[1] && beatRaw <= n[1] + n[2]);
+      if (existingIdx >= 0) {
+        state.prSelectedNotes.delete(tr.notes[existingIdx]);
+        tr.notes.splice(existingIdx, 1);
+        syncPrSelectionBar();
+      } else {
+        tr.notes.push([midiToName(midi), beatSnap, 1, 0.78]);
+        engine.ensureContext();
+        const node = engine.trackNodes.get(tr.id);
+        if (node) engine.triggerNote(engine.ctx, node.gain, tr, midi, engine.ctx.currentTime, 0.45, 0.78);
       }
+      renderHeaderMeta();
+      renderTrackHeaders();
+      drawAllCanvases();
     }
   }
   prResizingNote = null;
   prDidResize = false;
 }
 
-prCanvasEl.addEventListener("mousedown", (e) => prHandlePointerDown(e.clientX, e.clientY));
-window.addEventListener("mousemove", (e) => { if (prResizingNote) prHandlePointerMove(e.clientX); });
-window.addEventListener("mouseup", (e) => { if (prLongPressTimer || prResizingNote) prHandlePointerUp(e.clientX, e.clientY); });
+prCanvasEl.addEventListener("mousedown", (e) => {
+  if (Date.now() - prLastTouchTime < 450) return;
+  prTouchMoved = false;
+  prTouchStartPos = { x: e.clientX, y: e.clientY };
+  prHandlePointerDown(e.clientX, e.clientY);
+});
+window.addEventListener("mousemove", (e) => {
+  if (Date.now() - prLastTouchTime < 450) return;
+  if (prTouchStartPos && !state.prMarquee && !prResizingNote) {
+    if (Math.hypot(e.clientX - prTouchStartPos.x, e.clientY - prTouchStartPos.y) > 8) prTouchMoved = true;
+  }
+  if (state.prMarquee || prResizingNote) prHandlePointerMove(e.clientX, e.clientY);
+});
+window.addEventListener("mouseup", (e) => {
+  if (Date.now() - prLastTouchTime < 450) return;
+  if (prTouchStartPos || state.prMarquee || prResizingNote) {
+    prHandlePointerUp(e.clientX, e.clientY);
+    prTouchStartPos = null;
+  }
+});
 
-// Touch support: 1-finger tap/long-press resize, 2-finger pinch zoom (Horizontal vs Vertical)
+// Touch: 1-finger swipe scrolls naturally! Tap toggles note, Long-press resizes, Select-mode drags box, 2-finger pinches H/V
 prCanvasEl.addEventListener("touchstart", (e) => {
+  prLastTouchTime = Date.now();
   if (e.touches.length === 2) {
     if (prLongPressTimer) { clearTimeout(prLongPressTimer); prLongPressTimer = null; }
     prResizingNote = null;
+    state.prMarquee = null;
     const t0 = e.touches[0], t1 = e.touches[1];
     prPinchState = {
       dx: Math.abs(t1.clientX - t0.clientX),
@@ -3050,11 +3363,15 @@ prCanvasEl.addEventListener("touchstart", (e) => {
     e.preventDefault();
   } else if (e.touches.length === 1) {
     prPinchState = null;
+    prTouchMoved = false;
+    prTouchStartPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     prHandlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
+    if (state.prSelectMode) e.preventDefault();
   }
 }, { passive: false });
 
 prCanvasEl.addEventListener("touchmove", (e) => {
+  prLastTouchTime = Date.now();
   if (e.touches.length === 2 && prPinchState) {
     e.preventDefault();
     const t0 = e.touches[0], t1 = e.touches[1];
@@ -3063,25 +3380,218 @@ prCanvasEl.addEventListener("touchmove", (e) => {
     const deltaX = curDx - prPinchState.dx;
     const deltaY = curDy - prPinchState.dy;
     if (Math.abs(deltaX) >= Math.abs(deltaY)) {
-      // Horizontal pinch -> zoom timeline column width
       state.zoomPxPerBeat = Math.max(32, Math.min(180, prPinchState.startZoomX + deltaX * 0.45));
       drawAllCanvases();
     } else {
-      // Vertical pinch -> zoom piano row height
       setPrRowH(Math.round(prPinchState.startRowH + deltaY * 0.15));
     }
-  } else if (e.touches.length === 1 && prResizingNote) {
-    e.preventDefault();
-    prHandlePointerMove(e.touches[0].clientX);
+  } else if (e.touches.length === 1) {
+    const t = e.touches[0];
+    if (prTouchStartPos && Math.hypot(t.clientX - prTouchStartPos.x, t.clientY - prTouchStartPos.y) > 10) {
+      prTouchMoved = true;
+      if (prLongPressTimer) { clearTimeout(prLongPressTimer); prLongPressTimer = null; }
+    }
+    if (state.prMarquee || prResizingNote) {
+      e.preventDefault();
+      prHandlePointerMove(t.clientX, t.clientY);
+    }
+    // Otherwise DO NOT call preventDefault() so native vertical/horizontal scrolling works smoothly!
   }
 }, { passive: false });
 
 prCanvasEl.addEventListener("touchend", (e) => {
+  prLastTouchTime = Date.now();
   if (e.touches.length < 2) prPinchState = null;
   if (e.touches.length === 0) {
     const t = e.changedTouches[0];
     prHandlePointerUp(t ? t.clientX : null, t ? t.clientY : null);
+    prTouchStartPos = null;
   }
+});
+
+// ============================================================================
+// RECORD SAMPLE MODAL (CUSTOM PITCH-SHIFTED SYNTH + LIVE GUITAR TUNER)
+// ============================================================================
+const samplerModal = document.getElementById("sample-recorder-modal");
+let samplerTargetTrack = null;
+let samplerRecordedBuffer = null;
+let samplerMediaRec = null;
+let samplerChunks = [];
+let samplerStream = null;
+let samplerLimitTimer = null;
+let tunerStream = null;
+let tunerRaf = null;
+let tunerAnalyser = null;
+
+function playReferenceTone(midi) {
+  engine.ensureContext();
+  const ctx = engine.ctx;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(midiToFreq(midi), ctx.currentTime);
+  g.gain.setValueAtTime(0.0001, ctx.currentTime);
+  g.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+  osc.connect(g);
+  g.connect(engine.masterGain || ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.95);
+}
+
+function autoCorrelatePitch(buf, sampleRate) {
+  let rms = 0;
+  for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / buf.length);
+  if (rms < 0.015) return -1;
+  let bestOffset = -1, bestCorr = 0;
+  const minOff = Math.floor(sampleRate / 1000);
+  const maxOff = Math.floor(sampleRate / 65);
+  for (let off = minOff; off < maxOff && off < buf.length / 2; off++) {
+    let corr = 0;
+    for (let i = 0; i < buf.length - off; i++) corr += buf[i] * buf[i + off];
+    if (corr > bestCorr) { bestCorr = corr; bestOffset = off; }
+  }
+  return bestOffset > 0 ? sampleRate / bestOffset : -1;
+}
+
+function stopLiveTuner() {
+  if (tunerRaf) { cancelAnimationFrame(tunerRaf); tunerRaf = null; }
+  if (tunerStream) { tunerStream.getTracks().forEach(t => t.stop()); tunerStream = null; }
+  tunerAnalyser = null;
+  const btn = document.getElementById("btn-sampler-tuner");
+  if (btn) btn.textContent = "Start Tuner";
+}
+
+async function toggleLiveTuner() {
+  if (tunerStream) { stopLiveTuner(); return; }
+  try {
+    engine.ensureContext();
+    tunerStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const src = engine.ctx.createMediaStreamSource(tunerStream);
+    tunerAnalyser = engine.ctx.createAnalyser();
+    tunerAnalyser.fftSize = 2048;
+    src.connect(tunerAnalyser);
+    document.getElementById("btn-sampler-tuner").textContent = "Stop Tuner";
+    const buf = new Float32Array(tunerAnalyser.fftSize);
+    const loop = () => {
+      if (!tunerAnalyser) return;
+      tunerAnalyser.getFloatTimeDomainData(buf);
+      const freq = autoCorrelatePitch(buf, engine.ctx.sampleRate);
+      const noteEl = document.getElementById("tuner-note");
+      const freqEl = document.getElementById("tuner-freq");
+      const centsEl = document.getElementById("tuner-cents");
+      if (freq > 50 && freq < 2000) {
+        const midiFloat = 69 + 12 * Math.log2(freq / 440);
+        const midiRound = Math.round(midiFloat);
+        const cents = Math.round((midiFloat - midiRound) * 100);
+        noteEl.textContent = midiToName(midiRound);
+        freqEl.textContent = freq.toFixed(1) + " Hz";
+        const targetMidi = Number(document.getElementById("sampler-base-pitch").value);
+        if (midiRound === targetMidi && Math.abs(cents) <= 12) {
+          centsEl.textContent = `In Tune ✓ (${cents >= 0 ? "+" : ""}${cents}¢)`;
+          centsEl.className = "text-xs font-semibold text-[#15803d]";
+        } else {
+          centsEl.textContent = `${cents >= 0 ? "+" : ""}${cents}¢ (target: ${midiToName(targetMidi)})`;
+          centsEl.className = "text-xs font-semibold text-[#ff9500]";
+        }
+      }
+      tunerRaf = requestAnimationFrame(loop);
+    };
+    tunerRaf = requestAnimationFrame(loop);
+  } catch (err) {
+    document.getElementById("sampler-status").textContent = "Mic tuner error: " + err.message;
+  }
+}
+
+function openSampleRecorderModal(tr) {
+  samplerTargetTrack = tr;
+  samplerRecordedBuffer = tr.customSample ? tr.customSample.buffer : null;
+  document.getElementById("btn-sampler-preview").disabled = !samplerRecordedBuffer;
+  document.getElementById("btn-sampler-apply").disabled = !samplerRecordedBuffer;
+  document.getElementById("sampler-status").textContent = samplerRecordedBuffer
+    ? "Existing sample loaded — record a new tone or click Use Sample on Track."
+    : "Ready to record your custom tone.";
+  samplerModal.classList.remove("hidden");
+}
+
+document.getElementById("btn-close-sampler").addEventListener("click", () => {
+  stopLiveTuner();
+  if (samplerMediaRec && samplerMediaRec.state === "recording") samplerMediaRec.stop();
+  samplerModal.classList.add("hidden");
+});
+document.getElementById("sampler-base-pitch").addEventListener("change", (e) => {
+  playReferenceTone(Number(e.target.value));
+});
+document.getElementById("btn-sampler-ref-tone").addEventListener("click", () => {
+  playReferenceTone(Number(document.getElementById("sampler-base-pitch").value));
+});
+document.getElementById("btn-sampler-tuner").addEventListener("click", toggleLiveTuner);
+
+document.getElementById("btn-sampler-rec").addEventListener("click", async () => {
+  if (samplerMediaRec && samplerMediaRec.state === "recording") return;
+  try {
+    engine.ensureContext();
+    samplerStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    samplerChunks = [];
+    samplerMediaRec = new MediaRecorder(samplerStream);
+    samplerMediaRec.ondataavailable = (e) => { if (e.data && e.data.size > 0) samplerChunks.push(e.data); };
+    samplerMediaRec.onstop = async () => {
+      if (samplerLimitTimer) { clearTimeout(samplerLimitTimer); samplerLimitTimer = null; }
+      if (samplerStream) { samplerStream.getTracks().forEach(t => t.stop()); samplerStream = null; }
+      const blob = new Blob(samplerChunks, { type: samplerMediaRec.mimeType || "audio/webm" });
+      try {
+        samplerRecordedBuffer = await engine.ctx.decodeAudioData(await blob.arrayBuffer());
+        document.getElementById("btn-sampler-preview").disabled = false;
+        document.getElementById("btn-sampler-apply").disabled = false;
+        document.getElementById("sampler-status").textContent = `Recorded ${samplerRecordedBuffer.duration.toFixed(2)}s sample! Click Preview or Use Sample on Track.`;
+      } catch (err) {
+        document.getElementById("sampler-status").textContent = "Decode error: " + err.message;
+      }
+    };
+    samplerMediaRec.start();
+    const bypass = document.getElementById("sampler-bypass-limit").checked;
+    document.getElementById("sampler-status").textContent = bypass
+      ? "● Recording (no limit)… Press Stop when done."
+      : "● Recording (auto-stops at 3.0s)…";
+    if (!bypass) {
+      samplerLimitTimer = setTimeout(() => {
+        if (samplerMediaRec && samplerMediaRec.state === "recording") samplerMediaRec.stop();
+      }, 3000);
+    }
+  } catch (err) {
+    document.getElementById("sampler-status").textContent = "Mic error: " + err.message;
+  }
+});
+
+document.getElementById("btn-sampler-stop").addEventListener("click", () => {
+  if (samplerLimitTimer) { clearTimeout(samplerLimitTimer); samplerLimitTimer = null; }
+  if (samplerMediaRec && samplerMediaRec.state === "recording") samplerMediaRec.stop();
+});
+
+document.getElementById("btn-sampler-preview").addEventListener("click", () => {
+  if (!samplerRecordedBuffer) return;
+  engine.ensureContext();
+  const src = engine.ctx.createBufferSource();
+  src.buffer = samplerRecordedBuffer;
+  src.connect(engine.masterGain || engine.ctx.destination);
+  src.start();
+});
+
+document.getElementById("btn-sampler-apply").addEventListener("click", () => {
+  if (!samplerTargetTrack || !samplerRecordedBuffer) return;
+  stopLiveTuner();
+  const rootMidi = Number(document.getElementById("sampler-base-pitch").value) || 60;
+  samplerTargetTrack.instrument = "custom_sampler";
+  samplerTargetTrack.family = "synth";
+  samplerTargetTrack.name = `🎤 Sample (${midiToName(rootMidi)})`;
+  samplerTargetTrack.customSample = { buffer: samplerRecordedBuffer, rootMidi };
+  samplerModal.classList.add("hidden");
+  renderTrackHeaders();
+  syncPianoRollSelectors();
+  renderMixer();
+  drawAllCanvases();
+  setStatus(`Applied custom recorded sample (base ${midiToName(rootMidi)}) to track — play any note on the Piano Roll!`);
 });
 
 // Score JSON modal
